@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering\small\renewcommand{\arraystretch}{0.88}
+\resizebox{0.94\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+Paired Comparison ($N{=}14$ Held-Out) & Metric & Mean $\Delta$ & 95\% Boot.\ CI & Median $\Delta$ & W/L/T & Wilcoxon $p$ \\
+\midrule
+C0$\to$B-OSNet (Run~2) & Img HOTA & +0.0491 & [+0.0343, +0.0659] & +0.0451 & 14/0/0 & 0.0001 \\
+C0$\to$B-OSNet (Run~2) & IDF1 & +0.1056 & [+0.0773, +0.1350] & +0.1018 & 14/0/0 & 0.0001 \\
+C0$\to$B-OSNet (Run~2) & GS-HOTA@5\,m & +0.0211 & [+0.0100, +0.0324] & +0.0191 & 12/2/0 & 0.0031 \\
+C0$\to$B-OSNet (Run~2) & GS-AssA@5\,m & +0.0339 & [+0.0140, +0.0534] & +0.0278 & 12/2/0 & 0.0040 \\
+C0$\to$B-OSNet (Run~2) & GS-DetA@5\,m & +0.0000 & [+0.0000, +0.0000] & +0.0000 & 0/0/14 & -- \\
+C0$\to$B-OSNet (Run~2) & Unique IDs & -31.36 & [-40.57, -23.14] & -31.50 & 0/14/0 & 0.0010 \\
+\midrule
+A0$\to$A1 EMA (Run~1) & GS-HOTA@5\,m & -0.0050 & [-0.0198, +0.0086] & +0.0024 & 8/6/0 & 0.8077 \\
+A0$\to$A1 EMA (Run~1) & GS-DetA@5\,m & -0.0071 & [-0.0134, -0.0016] & -0.0059 & 5/9/0 & 0.0353 \\
+A1$\to$B-SigLIP (Run~1) & IDF1 & +0.0102 & [+0.0037, +0.0173] & +0.0059 & 12/2/0 & 0.0166 \\
+A1$\to$B-SigLIP (Run~1) & GS-AssA@5\,m & -0.0054 & [-0.0109, -0.0004] & -0.0024 & 4/10/0 & 0.1040 \\
+A1$\to$B-SigLIP (Run~1) & GS-HOTA@5\,m & -0.0029 & [-0.0062, +0.0001] & -0.0015 & 4/10/0 & 0.1240 \\
+A1$\to$B-SigLIP (Run~1) & Unique IDs & -9.36 & [-11.21, -7.71] & -8.50 & 0/14/0 & 0.0010 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Per-sequence paired statistical tests on the 14 strictly held-out \texttt{SN-GSR} sequences (zero \texttt{RF-DETR} leakage; $B{=}10{,}000$ paired bootstrap resamples, exact two-sided Wilcoxon signed-rank test).} \texttt{OSNet-AIN} gluing (\textbf{C0$\to$B-OSNet}) wins \textbf{14/14} clips on Img HOTA, IDF1, and ID reduction, and \textbf{12/14} clips on GS-HOTA@5\,m and GS-AssA, while keeping GS-DetA invariant ($\Delta{=}0.0000$ on 14/14). Tightening EMA (\textbf{A0$\to$A1}) produces a statistically significant GS-DetA dip ($p{=}0.0353$, 9/14 losses). Conversely, cached-\texttt{SigLIP} gluing (\textbf{A1$\to$B-SigLIP}) cuts IDs on 14/14 clips and lifts IDF1 on 12/14, yet loses on 10/14 clips for both GS-AssA and GS-HOTA@5\,m.}
+\label{tab:osnet_paired}
+\end{table*}

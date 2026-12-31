@@ -1,20 +1,22 @@
 \begin{table*}[t]
-\centering\small
-\begin{minipage}[t]{0.48\textwidth}
+\centering\small\renewcommand{\arraystretch}{0.88}
+\begin{minipage}[t]{0.36\textwidth}
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrr}
 \toprule
-Metric ($N=58$ valid seqs) & Mean & Std & 95\% CI \\
+Metric ($N{=}58$, descriptive) & Mean & Std & 95\% CI \\
 \midrule
 Image HOTA & 0.4941 & 0.1003 & [0.4689, 0.5195] \\
-Image DetA / AssA & 0.6473 / 0.3842 & 0.0906 / 0.1166 & [0.6233, 0.6692] \\
+Image DetA & 0.6473 & 0.0906 & [0.6233, 0.6692] \\
+Image AssA & 0.3842 & 0.1166 & [0.3546, 0.4144] \\
 Image LocA & 0.8464 & 0.0182 & [0.8419, 0.8514] \\
 IDF1 & 0.5613 & 0.1226 & [0.5294, 0.5920] \\
 \midrule
 Pitch HOTA@5\,m & 0.3964 & 0.1027 & [0.3709, 0.4231] \\
-\textbf{GS-HOTA@5\,m (role+team)} & \textbf{0.3813} & \textbf{0.1019} & \textbf{[0.3546, 0.4084]} \\
-GS-DetA / GS-AssA@5\,m & 0.4595 / 0.3261 & 0.1302 / 0.1072 & [0.4243, 0.4926] \\
+\textbf{GS-HOTA@5\,m (role+team)} & \textbf{0.3813} & 0.1019 & \textbf{[0.3546, 0.4084]} \\
+GS-DetA@5\,m & 0.4595 & 0.1302 & [0.4243, 0.4926] \\
+GS-AssA@5\,m & 0.3261 & 0.1072 & [0.3004, 0.3544] \\
 GS-LocA@5\,m & 0.8349 & 0.0342 & [0.8266, 0.8435] \\
 GS-HOTA strict (no OCR)* & 0.1489 & 0.0561 & [0.1355, 0.1629] \\
 \bottomrule
@@ -23,28 +25,28 @@ GS-HOTA strict (no OCR)* & 0.1489 & 0.0561 & [0.1355, 0.1629] \\
 \vspace{2pt}
 \footnotesize (a) End-to-end accuracy ($0$ $y$-flips, $0$ errors, 4.23\,h on 2$\times$T4).
 \end{minipage}\hfill
-\begin{minipage}[t]{0.50\textwidth}
+\begin{minipage}[t]{0.625\textwidth}
 \centering
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{lrrrrr}
+\begin{tabular}{lrrrrrrrrrr}
 \toprule
-Proxy Metric & $r_{\mathrm{GS}}$ & $q_{\mathrm{BH}}$ & $\rho_{\mathrm{GS}}$ & $r_{\mathrm{IDF1}}$ & $q_{\mathrm{BH}}$ \\
+Proxy Metric & $r_{\mathrm{GS}}$ [95\% CI] & $q^P_{\mathrm{GS}}$ & $\rho_{\mathrm{GS}}$ & $q^S_{\mathrm{GS}}$ & $r_{\mathrm{ID}}$ & $q^P_{\mathrm{ID}}$ & $\rho_{\mathrm{ID}}$ & $q^S_{\mathrm{ID}}$ & $r_{\mathrm{GS}}^{(14)}$ ($q$) \\
 \midrule
-Wide Cal.\ Cov.\ (\%) & +0.088 & 0.634 & +0.099 & -0.004 & 0.975 \\
-Ball Traj.\ Cov.\ (\%) & -0.204 & 0.215 & -0.213 & -0.216 & 0.194 \\
-Ball Det.\ Raw (\%) & +0.243 & 0.131 & +0.273 & +0.008 & 0.975 \\
-Pass-1 $H$ Jump p95 (m) & +0.034 & 0.901 & -0.005 & +0.054 & 0.827 \\
-Pass-2 $H$ Jump p95 (m) & -0.276 & 0.080 & -0.313 & -0.322 & 0.035 \\
-Short Tracks $<\!25$\,f (\%) & -0.174 & 0.298 & -0.194 & -0.142 & 0.400 \\
-Unique Track IDs & \textbf{-0.516} & $<\!10^{-4}$ & -0.462 & -0.726 & $<\!10^{-4}$ \\
-Frag.\ Ratio & \textbf{-0.556} & $<\!10^{-4}$ & -0.511 & -0.743 & $<\!10^{-4}$ \\
-Median Track Len.\ (f) & \textbf{+0.583} & $<\!10^{-4}$ & +0.551 & +0.552 & $<\!10^{-4}$ \\
+Wide Cal.\ Cov.\ (\%) & +0.088 [+0.06,+0.19] & 0.634 & +0.099 & 0.592 & -0.004 & 0.975 & +0.028 & 0.913 & -- (--) \\
+Ball Traj.\ Cov.\ (\%) & -0.204 [-0.41,+0.01] & 0.215 & -0.213 & 0.194 & -0.216 & 0.194 & -0.162 & 0.337 & +0.056 (1.000) \\
+Ball Det.\ Raw (\%) & +0.243 [-0.02,+0.46] & 0.131 & +0.273 & 0.080 & +0.008 & 0.975 & +0.129 & 0.446 & +0.105 (1.000) \\
+Pass-1 $H$ Jump p95 (m) & +0.034 [-0.18,+0.24] & 0.901 & -0.005 & 0.975 & +0.054 & 0.827 & +0.037 & 0.901 & -0.481 (0.196) \\
+Pass-2 $H$ Jump p95 (m) & -0.276 [-0.44,-0.10] & 0.080 & -0.313 & 0.040 & -0.322 & 0.036 & -0.337 & 0.027 & -0.608 (0.069) \\
+Short Tracks $<\!25$\,f (\%) & -0.174 [-0.40,+0.05] & 0.298 & -0.194 & 0.236 & -0.142 & 0.400 & -0.159 & 0.337 & -0.065 (1.000) \\
+Unique Track IDs & \textbf{-0.516} [-0.69,-0.29] & 0.0001 & -0.462 & 0.0008 & -0.726 & $<\!10^{-4}$ & -0.689 & $<\!10^{-4}$ & \textbf{-0.672} (0.038) \\
+Frag.\ Ratio & \textbf{-0.556} [-0.72,-0.33] & $<\!10^{-4}$ & -0.511 & 0.0001 & -0.743 & $<\!10^{-4}$ & -0.689 & $<\!10^{-4}$ & \textbf{-0.732} (0.021) \\
+Median Track Len.\ (f) & \textbf{+0.583} [+0.40,+0.71] & $<\!10^{-4}$ & +0.551 & $<\!10^{-4}$ & +0.552 & $<\!10^{-4}$ & +0.575 & $<\!10^{-4}$ & \textbf{+0.649} (0.048) \\
 \bottomrule
 \end{tabular}%
 }
 \vspace{2pt}
-\footnotesize (b) Pearson $r$, Spearman $\rho$, and BH-FDR $q_{\mathrm{BH}}$ ($m{=}36$ tests).
+\footnotesize (b) Full $m{=}36$ BH-FDR ($N{=}58$) + held-out $N{=}14$.
 \end{minipage}
-\caption{\textbf{Full official SoccerNet-GSR validation audit ($N=58$ clips, 43{,}500 frames; caveat: deployed \texttt{RF-DETR} saw 44/58 sequences in its 75/25 training split).} (a) Phase-1-fixed pipeline with \texttt{timm} Re-ID fallback (no \texttt{torchreid} wheel in Kaggle env); *strict matching penalizes missing jersey OCR (non-comparable test-split \texttt{sn-gamestate} w/ OCR: $0.2226$~\cite{somers2024soccernetgsr}). (b) \emph{Wide Cal.\ Cov.} exhibits severe ceiling saturation ($57/58$ clips at $100\%$). After Benjamini--Hochberg FDR correction across $m{=}36$ tests, \emph{Pass-2 $H$ Jump p95} Pearson vs.\ GS-HOTA drops to $q_{\mathrm{BH}}{=}0.080$, while continuity/fragmentation proxies remain strongly significant ($q_{\mathrm{BH}}{<}10^{-4}$).}
+\caption{\textbf{Full official SoccerNet-GSR validation audit ($N{=}58$ clips, 43{,}500 frames; \emph{descriptive}: \texttt{RF-DETR} saw 44/58 sequences in training).} (a) Baseline with \texttt{timm} Re-ID fallback; DetA and AssA now carry separate 95\% bootstrap CIs. *Strict matching penalizes missing jersey OCR (non-comparable test-split \texttt{sn-gamestate} w/ OCR: $0.2226$~\cite{somers2024soccernetgsr}). (b) Complete Benjamini--Hochberg FDR table reporting adjusted $q$-values for \emph{both} Pearson ($q^P$) and Spearman ($q^S$) across all $m{=}36$ tests, plus 95\% bootstrap CIs on $r_{\mathrm{GS}}$ ($B{=}5{,}000$) and the strictly held-out $N{=}14$ check (final column; \emph{Wide Cal.\ Cov.} is identically $100\%$ on all 14/14 clips, so $r$ is undefined). All $N{=}58$ sequences have identical duration ($750$\,f); partial correlations controlling for median concurrent entities remain strong for Frag.\ Ratio ($r{=}-0.705$, $p{=}6.7\!\times\!10^{-10}$), Track Len.\ ($r{=}+0.642$), and Unique IDs ($r{=}-0.502$).}
 \label{tab:soccernet_gsr}
 \end{table*}

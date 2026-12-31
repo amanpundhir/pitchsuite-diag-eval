@@ -1,0 +1,146 @@
+{
+  "clips": {
+    "sngs002": {
+      "n_same_track": 38,
+      "n_cross_team": 600,
+      "weighted_lab_035": {
+        "same_track_mean": 0.0396,
+        "cross_team_mean": 0.2335,
+        "d_prime": 2.591,
+        "auc": 0.9683,
+        "intra_team_over_cross": 0.642
+      },
+      "unweighted_lab_100": {
+        "same_track_mean": 0.0467,
+        "cross_team_mean": 0.3301,
+        "d_prime": 3.009,
+        "auc": 0.9795,
+        "intra_team_over_cross": 0.527
+      },
+      "rgb_euclidean": {
+        "same_track_mean": 0.0544,
+        "cross_team_mean": 0.5201,
+        "d_prime": 3.871,
+        "auc": 0.9907,
+        "intra_team_over_cross": 0.33
+      }
+    },
+    "broadcast_test1": {
+      "n_same_track": 70,
+      "n_cross_team": 1980,
+      "weighted_lab_035": {
+        "same_track_mean": 0.0337,
+        "cross_team_mean": 0.203,
+        "d_prime": 4.309,
+        "auc": 0.9991,
+        "intra_team_over_cross": 0.442
+      },
+      "unweighted_lab_100": {
+        "same_track_mean": 0.0452,
+        "cross_team_mean": 0.2246,
+        "d_prime": 4.022,
+        "auc": 0.9961,
+        "intra_team_over_cross": 0.495
+      },
+      "rgb_euclidean": {
+        "same_track_mean": 0.06,
+        "cross_team_mean": 0.252,
+        "d_prime": 2.326,
+        "auc": 0.9585,
+        "intra_team_over_cross": 0.588
+      }
+    },
+    "unseen_bayern_freiburg": {
+      "n_same_track": 67,
+      "n_cross_team": 2795,
+      "weighted_lab_035": {
+        "same_track_mean": 0.0564,
+        "cross_team_mean": 0.2798,
+        "d_prime": 4.496,
+        "auc": 0.9992,
+        "intra_team_over_cross": 0.376
+      },
+      "unweighted_lab_100": {
+        "same_track_mean": 0.0704,
+        "cross_team_mean": 0.3057,
+        "d_prime": 4.08,
+        "auc": 0.9943,
+        "intra_team_over_cross": 0.38
+      },
+      "rgb_euclidean": {
+        "same_track_mean": 0.0829,
+        "cross_team_mean": 0.3597,
+        "d_prime": 3.414,
+        "auc": 0.9906,
+        "intra_team_over_cross": 0.41
+      }
+    },
+    "unseen_barca_realmadrid": {
+      "n_same_track": 48,
+      "n_cross_team": 918,
+      "weighted_lab_035": {
+        "same_track_mean": 0.0576,
+        "cross_team_mean": 0.2605,
+        "d_prime": 4.18,
+        "auc": 0.9946,
+        "intra_team_over_cross": 0.318
+      },
+      "unweighted_lab_100": {
+        "same_track_mean": 0.0736,
+        "cross_team_mean": 0.412,
+        "d_prime": 4.184,
+        "auc": 0.9968,
+        "intra_team_over_cross": 0.297
+      },
+      "rgb_euclidean": {
+        "same_track_mean": 0.0967,
+        "cross_team_mean": 0.7247,
+        "d_prime": 4.213,
+        "auc": 0.9963,
+        "intra_team_over_cross": 0.298
+      }
+    },
+    "unseen_inter_juventus": {
+      "n_same_track": 66,
+      "n_cross_team": 1326,
+      "weighted_lab_035": {
+        "same_track_mean": 0.0579,
+        "cross_team_mean": 0.2556,
+        "d_prime": 3.422,
+        "auc": 0.9847,
+        "intra_team_over_cross": 0.411
+      },
+      "unweighted_lab_100": {
+        "same_track_mean": 0.0738,
+        "cross_team_mean": 0.3873,
+        "d_prime": 3.98,
+        "auc": 0.9962,
+        "intra_team_over_cross": 0.302
+      },
+      "rgb_euclidean": {
+        "same_track_mean": 0.0994,
+        "cross_team_mean": 0.6372,
+        "d_prime": 4.445,
+        "auc": 0.9983,
+        "intra_team_over_cross": 0.184
+      }
+    }
+  },
+  "macro": {
+    "weighted_lab_035": {
+      "mean_d_prime": 3.8,
+      "mean_auc": 0.9892,
+      "mean_intra_over_cross": 0.438
+    },
+    "unweighted_lab_100": {
+      "mean_d_prime": 3.855,
+      "mean_auc": 0.9926,
+      "mean_intra_over_cross": 0.4
+    },
+    "rgb_euclidean": {
+      "mean_d_prime": 3.654,
+      "mean_auc": 0.9869,
+      "mean_intra_over_cross": 0.362
+    }
+  }
+}

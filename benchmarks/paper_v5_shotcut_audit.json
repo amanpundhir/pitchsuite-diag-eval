@@ -1,0 +1,211 @@
+{
+  "sngs002": {
+    "alg1_cuts": [],
+    "hsv_cuts_045": [],
+    "max_bhatt": 0.088,
+    "near_alg1_bhatt": {},
+    "matched_pm3": []
+  },
+  "broadcast_test1": {
+    "alg1_cuts": [],
+    "hsv_cuts_045": [],
+    "max_bhatt": 0.0783,
+    "near_alg1_bhatt": {},
+    "matched_pm3": []
+  },
+  "unseen_bayern_freiburg": {
+    "alg1_cuts": [
+      523,
+      731
+    ],
+    "hsv_cuts_045": [
+      523,
+      731
+    ],
+    "max_bhatt": 0.7803,
+    "near_alg1_bhatt": {
+      "523": 0.78,
+      "731": 0.778
+    },
+    "matched_pm3": [
+      [
+        523,
+        523,
+        0
+      ],
+      [
+        731,
+        731,
+        0
+      ]
+    ]
+  },
+  "unseen_barca_realmadrid": {
+    "alg1_cuts": [
+      62,
+      220,
+      406,
+      448
+    ],
+    "hsv_cuts_045": [
+      20,
+      62,
+      220,
+      406,
+      448,
+      660
+    ],
+    "max_bhatt": 0.7179,
+    "near_alg1_bhatt": {
+      "62": 0.549,
+      "220": 0.548,
+      "406": 0.718,
+      "448": 0.655
+    },
+    "matched_pm3": [
+      [
+        62,
+        62,
+        0
+      ],
+      [
+        220,
+        220,
+        0
+      ],
+      [
+        406,
+        406,
+        0
+      ],
+      [
+        448,
+        448,
+        0
+      ]
+    ]
+  },
+  "unseen_inter_juventus": {
+    "alg1_cuts": [
+      198,
+      384,
+      531,
+      651,
+      735
+    ],
+    "hsv_cuts_045": [
+      198,
+      384,
+      735
+    ],
+    "max_bhatt": 0.6767,
+    "near_alg1_bhatt": {
+      "198": 0.495,
+      "384": 0.467,
+      "531": 0.439,
+      "651": 0.379,
+      "735": 0.677
+    },
+    "matched_pm3": [
+      [
+        198,
+        198,
+        0
+      ],
+      [
+        384,
+        384,
+        0
+      ],
+      [
+        735,
+        735,
+        0
+      ]
+    ]
+  },
+  "alg1_on_detections_tracks": {
+    "sngs002": {
+      "gt_pixel_verified": [],
+      "alg1_pred": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    "broadcast_test1": {
+      "gt_pixel_verified": [],
+      "alg1_pred": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    "unseen_bayern_freiburg": {
+      "gt_pixel_verified": [
+        523,
+        731
+      ],
+      "alg1_pred": [
+        104,
+        290,
+        523,
+        731
+      ],
+      "tp": 2,
+      "fp": 2,
+      "fn": 0
+    },
+    "unseen_barca_realmadrid": {
+      "gt_pixel_verified": [
+        20,
+        62,
+        220,
+        406,
+        448,
+        660
+      ],
+      "alg1_pred": [
+        20,
+        62,
+        220
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 3
+    },
+    "unseen_inter_juventus": {
+      "gt_pixel_verified": [
+        198,
+        384,
+        531,
+        651,
+        735
+      ],
+      "alg1_pred": [
+        198,
+        384
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 3
+    }
+  },
+  "summary_vs_13_pixel_verified_cuts": {
+    "n_gt_cuts": 13,
+    "alg1": {
+      "tp": 7,
+      "fp": 2,
+      "fn": 6,
+      "precision": 0.778,
+      "recall": 0.538,
+      "f1": 0.636
+    },
+    "hsv_bhatt_045": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.846,
+      "f1": 0.917
+    }
+  }
+}

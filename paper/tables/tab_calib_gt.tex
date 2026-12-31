@@ -3,18 +3,18 @@
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrrrr}
 \toprule
-Variant ($N=3,137$ test images) & CR (\%) [95\% CI] & Acc@5 (\%) [95\% CI] & JaC@5 (\%) & Med.\ (m) & Mean (m) [95\% CI] & p95 (m) & Acc@2m (\%) & $180^\circ$ Flips \\
+Variant ($N{=}3{,}137$ test images) & CR (\%) [95\% CI] & Acc@5 (\%) [95\% CI] & CR$\times$Acc@5 & JaC@5 & Med.$^\dagger$ (m) [95\% CI] & Mean (m) [95\% CI] & p95 (m) [95\% CI] & $180^\circ$ Flips \\
 \midrule
-Raw \texttt{PnLCalib} & 64.39 [62.86, 66.05] & 69.23 [68.02, 70.43] & 64.66 & 0.202 & 12.989 [8.258, 18.404] & 3.411 & 93.53 & 13/2020 (0.64\%) \\
-\textbf{+ Geom.\ Validity Gate} & 60.44 [58.75, 62.07] & 73.37 [72.33, 74.28] & 74.03 & 0.193 & 0.912 [0.741, 1.144] & 1.418 & 96.50 & 9/1896 (0.47\%) \\
+Raw \texttt{PnLCalib} ($n{=}2{,}020$) & 64.39 [62.86, 66.05] & 69.23 [68.02, 70.43] & 44.58 & 64.66 & 0.219 [0.213, 0.227] & 12.989 [8.258, 18.404] & 3.411 [2.592, 5.020] & 13/2020 (0.64\%) \\
+\textbf{+ Geom.\ Gate} ($n{=}1{,}896$) & 60.44 [58.75, 62.07] & 73.37 [72.33, 74.28] & 44.34 & 74.03 & 0.211 [0.204, 0.217] & 0.912 [0.741, 1.144] & 1.418 [1.301, 1.556] & 9/1896 (0.47\%) \\
 \midrule
-\quad Live (\texttt{match\_info}, gated) [$n{=}1,656$] & 93.78 [92.63, 94.93] & 77.20 [76.18, 78.14] & 79.02 & 0.192 & 0.603 [0.522, 0.697] & 1.094 & 97.66 & 4/1553 (0.26\%) \\
-\quad Replay (\texttt{match\_info}, gated) [$n{=}1,481$] & 23.16 [21.00, 25.32] & 56.02 [53.55, 58.42] & 53.74 & 0.203 & 2.003 [1.269, 2.934] & 3.429 & 92.39 & 5/343 (1.46\%) \\
-\quad Main-wide heur.\ (gated) [$n{=}2,420$] & 72.07 [70.16, 73.97] & 75.11 [74.05, 76.10] & 74.86 & 0.194 & 0.904 [0.719, 1.145] & 1.331 & 96.74 & 7/1744 (0.40\%) \\
-\quad Non-main / zoom (gated) [$n{=}717$] & 21.20 [18.27, 24.41] & 53.39 [49.38, 57.19] & 50.29 & 0.165 & 1.192 [0.844, 1.696] & 4.857 & 87.42 & 2/152 (1.32\%) \\
+\quad Live (\texttt{match\_info}, gated) [$n{=}1{,}656$] & 93.78 [92.63, 94.93] & 77.20 [76.18, 78.14] & 72.40 & 79.02 & 0.211 [0.204, 0.218] & 0.603 [0.522, 0.697] & 1.094 [1.028, 1.178] & 4/1553 (0.26\%) \\
+\quad Replay (\texttt{match\_info}, gated) [$n{=}1{,}481$] & 23.16 [21.00, 25.32] & 56.02 [53.55, 58.42] & 12.97 & 53.74 & 0.211 [0.187, 0.226] & 2.003 [1.269, 2.934] & 3.429 [2.391, 6.159] & 5/343 (1.46\%) \\
+\quad Main-wide heur.\ (gated) [$n{=}2{,}420$] & 72.07 [70.16, 73.97] & 75.11 [74.05, 76.10] & 54.13 & 74.86 & 0.208 [0.202, 0.214] & 0.904 [0.719, 1.145] & 1.331 [1.223, 1.476] & 7/1744 (0.40\%) \\
+\quad Non-main / zoom (gated) [$n{=}717$] & 21.20 [18.27, 24.41] & 53.39 [49.38, 57.19] & 11.32 & 50.29 & 0.304 [0.220, 0.391] & 1.192 [0.844, 1.696] & 4.857 [3.356, 6.479] & 2/152 (1.32\%) \\
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Full SoccerNet-Calibration test split evaluation ($N=3,137$, per-image \texttt{reset\_shot()} isolation).} Out of 3,143 JSON files, 3,141 are image/label pairs (skipping 2 metadata files and 4 without $Z{=}0$ segments). Reports CR, official 960$\times$540 $Z{=}0$ Acc@5 and global micro JaC@5, pooled pitch-plane median/mean/p95 line errors (1{,}000-resample bootstrap 95\% CIs), Acc@2\,m, and $180^\circ$ mirror-flip counts. Per-image median-of-medians: Raw \CalibRawMedImg\,m \CalibRawMedImgCI; Gated \CalibGateMedImg\,m \CalibGateMedImgCI. Mean latency: 262.9\,ms/image (higher than Pass-1's 186.2\,ms/f on \texttt{BAR--RMA} due to per-image \texttt{reset\_shot()} and varied image resolutions/I/O).}
+\caption{\textbf{Full SoccerNet-Calibration test split evaluation ($N{=}3{,}137$, per-image \texttt{reset\_shot()} isolation).} Out of 3,143 JSON files, 3,141 are image/label pairs (skipping 2 metadata files and 4 without $Z{=}0$ segments). Reports CR, official 960$\times$540 $Z{=}0$ conditional Acc@5, unconditional \textbf{CR$\times$Acc@5}, global micro JaC@5, $^\dagger$per-image median-of-medians (pooled point medians: Raw \CalibRawMed\,m, Gated \CalibGateMed\,m, Live \CalibLiveMed\,m, Replay \CalibReplayMed\,m, Zoom \CalibZoomMed\,m), pooled mean and p95 errors with 1{,}000-resample bootstrap 95\% CIs (400 for p95), and $180^\circ$ mirror-flip counts. Note that the gate trades $-3.95$\,pp coverage (124 images) for a $14.2\times$ reduction in conditional tail-driven mean error and $-37.1\%$ fewer FP line segments ($6{,}144\!\to\!3{,}864$, TP $11{,}510\!\to\!11{,}382$). Mean latency: 262.9\,ms/image.}
 \label{tab:calib_gt}
 \end{table*}
