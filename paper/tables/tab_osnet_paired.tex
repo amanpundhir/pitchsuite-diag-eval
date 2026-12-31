@@ -1,26 +1,26 @@
 \begin{table*}[t]
 \centering\small\renewcommand{\arraystretch}{0.82}
-\resizebox{0.86\textwidth}{!}{%
-\begin{tabular}{llrrrrr}
+\resizebox{0.88\textwidth}{!}{%
+\begin{tabular}{llrrrrrr}
 \toprule
-Paired Comparison ($N{=}14$ Held-Out) & Metric & Mean $\Delta$ & 95\% Boot.\ CI & Median $\Delta$ & W/L/T & Wilcoxon $p$ \\
+Paired Comparison ($N{=}14$ Held-Out) & Metric & Mean $\Delta$ & 95\% Boot.\ CI & Median $\Delta$ & W/L/T & Wilcoxon $p$ & $p_{\mathrm{Holm}}$ \\
 \midrule
-C0$\to$B-OSNet (Run~2) & Img HOTA & +0.0491 & [+0.0343, +0.0659] & +0.0451 & 14/0/0 & 0.0001 \\
-C0$\to$B-OSNet (Run~2) & IDF1 & +0.1056 & [+0.0773, +0.1350] & +0.1018 & 14/0/0 & 0.0001 \\
-C0$\to$B-OSNet (Run~2) & GS-HOTA@5\,m & +0.0211 & [+0.0100, +0.0324] & +0.0191 & 12/2/0 & 0.0031 \\
-C0$\to$B-OSNet (Run~2) & GS-AssA@5\,m & +0.0339 & [+0.0140, +0.0534] & +0.0278 & 12/2/0 & 0.0040 \\
-C0$\to$B-OSNet (Run~2) & GS-DetA@5\,m & +0.0000 & [+0.0000, +0.0000] & +0.0000 & 0/0/14 & -- \\
-C0$\to$B-OSNet (Run~2) & Unique IDs & -31.36 & [-40.57, -23.14] & -31.50 & 0/14/0 & 0.0010$^\dagger$ \\
+C0$\to$B-OSNet (Run~2) & Img HOTA & +0.0491 & [+0.0343, +0.0659] & +0.0451 & 14/0/0 & 0.0001 & \textbf{0.0013} \\
+C0$\to$B-OSNet (Run~2) & IDF1 & +0.1056 & [+0.0773, +0.1350] & +0.1018 & 14/0/0 & 0.0001 & \textbf{0.0013} \\
+C0$\to$B-OSNet (Run~2) & GS-HOTA@5\,m & +0.0211 & [+0.0100, +0.0324] & +0.0191 & 12/2/0 & 0.0031 & \textbf{0.0214} \\
+C0$\to$B-OSNet (Run~2) & GS-AssA@5\,m & +0.0339 & [+0.0140, +0.0534] & +0.0278 & 12/2/0 & 0.0040 & \textbf{0.0242} \\
+C0$\to$B-OSNet (Run~2) & GS-DetA@5\,m & +0.0000 & [+0.0000, +0.0000] & +0.0000 & 0/0/14 & -- & -- \\
+C0$\to$B-OSNet (Run~2) & Unique IDs & -31.36 & [-40.57, -23.14] & -31.50 & 0/14/0 & 0.0010$^\dagger$ & \textbf{0.0086} \\
 \midrule
-A0$\to$A1 EMA (Run~1) & GS-HOTA@5\,m & -0.0050 & [-0.0198, +0.0086] & +0.0024 & 8/6/0 & 0.8077 \\
-A0$\to$A1 EMA (Run~1) & GS-DetA@5\,m & -0.0071 & [-0.0134, -0.0016] & -0.0059 & 5/9/0 & 0.0353 \\
-A1$\to$B-SigLIP (Run~1) & IDF1 & +0.0102 & [+0.0037, +0.0173] & +0.0059 & 12/2/0 & 0.0166 \\
-A1$\to$B-SigLIP (Run~1) & GS-AssA@5\,m & -0.0054 & [-0.0109, -0.0004] & -0.0024 & 4/10/0 & 0.1040 \\
-A1$\to$B-SigLIP (Run~1) & GS-HOTA@5\,m & -0.0029 & [-0.0062, +0.0001] & -0.0015 & 4/10/0 & 0.1240 \\
-A1$\to$B-SigLIP (Run~1) & Unique IDs & -9.36 & [-11.21, -7.71] & -8.50 & 0/14/0 & 0.0010$^\dagger$ \\
+A0$\to$A1 EMA (Run~1) & GS-HOTA@5\,m & -0.0050 & [-0.0198, +0.0086] & +0.0024 & 8/6/0 & 0.8077 & 0.8077 \\
+A0$\to$A1 EMA (Run~1) & GS-DetA@5\,m & -0.0071 & [-0.0134, -0.0016] & -0.0059 & 5/9/0 & 0.0353 & 0.1411 \\
+A1$\to$B-SigLIP (Run~1) & IDF1 & +0.0102 & [+0.0037, +0.0173] & +0.0059 & 12/2/0 & 0.0166 & 0.0830 \\
+A1$\to$B-SigLIP (Run~1) & GS-AssA@5\,m & -0.0054 & [-0.0109, -0.0004] & -0.0024 & 4/10/0 & 0.1040 & 0.3120 \\
+A1$\to$B-SigLIP (Run~1) & GS-HOTA@5\,m & -0.0029 & [-0.0062, +0.0001] & -0.0015 & 4/10/0 & 0.1240 & 0.3120 \\
+A1$\to$B-SigLIP (Run~1) & Unique IDs & -9.36 & [-11.21, -7.71] & -8.50 & 0/14/0 & 0.0010$^\dagger$ & \textbf{0.0086} \\
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Per-sequence paired statistical tests on the 14 held-out \texttt{SN-GSR} sequences ($B{=}10{,}000$ paired bootstrap resamples, two-sided Wilcoxon signed-rank test).} Continuous metrics without ties use exact Wilcoxon ($2/2^{14}{=}0.000122$ for 14/0/0). $^\dagger$Integer Unique-ID differences contain tied magnitudes (e.g., two $-32$ in Run~2; tied $-7,-8,-9,-14,-5$ in Run~1), so \texttt{scipy.stats.wilcoxon} applies its tie-corrected normal approximation ($p{\approx}0.0010$); the exact two-sided sign test gives $2/2^{14}{=}1.2\!\times\!10^{-4}$ for both 0/14/0 rows. \texttt{OSNet-AIN} gluing (\textbf{C0$\to$B-OSNet}) wins \textbf{14/14} clips on Img HOTA, IDF1, and ID reduction, and \textbf{12/14} on GS-HOTA@5\,m and GS-AssA ($\Delta$GS-DetA${=}0.0000$). Tightening EMA (\textbf{A0$\to$A1}) lowers GS-DetA ($p{=}0.0353$, 9/14 losses).}
+\caption{\textbf{Per-sequence paired tests on the 14 held-out \texttt{SN-GSR} sequences ($B{=}10{,}000$ bootstrap, two-sided Wilcoxon, Holm--Bonferroni $m{=}11$ non-invariant tests).} Continuous metrics use exact Wilcoxon ($2/2^{14}{=}0.000122$ for 14/0/0). $^\dagger$Integer IDs have ties, so \texttt{scipy} uses tie-corrected normal approx.\ ($p{\approx}0.0010$; exact sign test: $1.2\!\times\!10^{-4}$). Bold $p_{\mathrm{Holm}}{<}0.05$: \textbf{all five \texttt{OSNet-AIN} (\textbf{C0$\to$B-OSNet}) gains remain significant} after Holm correction ($p_{\mathrm{Holm}}{\le}0.0242$), whereas the marginal \textbf{A0$\to$A1} GS-DetA dip ($0.1411$) and \textbf{A1$\to$B-SigLIP} IDF1 nudge ($0.0830$) do not.}
 \label{tab:osnet_paired}
 \end{table*}

@@ -121,7 +121,7 @@ def main() -> None:
     ax.set_yticklabels(labels, fontsize=7.6)
     ax.set_xlim(-0.88, 0.72)
     ax.set_xlabel("Pearson Correlation r (N = 58 SN-GSR clips)")
-    ax.set_title("(c) Proxy Predictive Power", loc="left", pad=8)
+    ax.set_title("(c) Proxy Correlations with GS-HOTA and IDF1", loc="left", pad=8)
     ax.grid(True, axis="x", linestyle="--", linewidth=0.45, alpha=0.4)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)

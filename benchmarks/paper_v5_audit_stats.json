@@ -555,22 +555,32 @@
   },
   "partial_corr_n58_ctrl_med_players": {
     "unique_tracks": {
+      "raw_r": -0.5158,
+      "raw_p": 3.41746389101268e-05,
       "partial_r_given_med_players": -0.5019,
       "p": 5.960587346294672e-05
     },
     "frag_ratio_avg": {
+      "raw_r": -0.5564,
+      "raw_p": 5.75296918211326e-06,
       "partial_r_given_med_players": -0.7046,
       "p": 6.740078490686333e-10
     },
     "track_len_med": {
+      "raw_r": 0.5827,
+      "raw_p": 1.5922333317642754e-06,
       "partial_r_given_med_players": 0.6415,
       "p": 5.762681847726603e-08
     },
     "h_jump_p95_p2_m": {
+      "raw_r": -0.2762,
+      "raw_p": 0.03582586589231545,
       "partial_r_given_med_players": -0.3748,
       "p": 0.0037502981822315332
     },
     "pct_lt_25f": {
+      "raw_r": -0.1745,
+      "raw_p": 0.19022707956665286,
       "partial_r_given_med_players": -0.1611,
       "p": 0.22711825779471398
     }
@@ -1017,7 +1027,8 @@
       "wins": 14,
       "losses": 0,
       "ties": 0,
-      "wilcoxon_p": 0.0001220703125
+      "wilcoxon_p": 0.0001220703125,
+      "p_holm_m11": 0.0013427734375
     },
     "IDF1": {
       "mean_a": 0.6205,
@@ -1031,7 +1042,8 @@
       "wins": 14,
       "losses": 0,
       "ties": 0,
-      "wilcoxon_p": 0.0001220703125
+      "wilcoxon_p": 0.0001220703125,
+      "p_holm_m11": 0.0013427734375
     },
     "GS-HOTA@5m": {
       "mean_a": 0.4108,
@@ -1045,7 +1057,8 @@
       "wins": 12,
       "losses": 2,
       "ties": 0,
-      "wilcoxon_p": 0.0030517578125
+      "wilcoxon_p": 0.0030517578125,
+      "p_holm_m11": 0.0213623046875
     },
     "GS-DetA": {
       "mean_a": 0.4684,
@@ -1073,7 +1086,8 @@
       "wins": 12,
       "losses": 2,
       "ties": 0,
-      "wilcoxon_p": 0.0040283203125
+      "wilcoxon_p": 0.0040283203125,
+      "p_holm_m11": 0.024169921875
     },
     "Unique IDs": {
       "mean_a": 57.1429,
@@ -1089,7 +1103,8 @@
       "ties": 0,
       "wilcoxon_p": 0.000978706525317055,
       "wilcoxon_method": "approx (integer ties)",
-      "sign_test_exact_p": 0.000122
+      "sign_test_exact_p": 0.000122,
+      "p_holm_m11": 0.008556078371589466
     }
   },
   "run2_osnet_per_seq_n14": [
@@ -1346,7 +1361,8 @@
         "wins": 8,
         "losses": 6,
         "ties": 0,
-        "wilcoxon_p": 0.8077392578125
+        "wilcoxon_p": 0.8077392578125,
+        "p_holm_m11": 0.8077392578125
       },
       "GS-DetA": {
         "mean_a": 0.4403,
@@ -1360,7 +1376,8 @@
         "wins": 5,
         "losses": 9,
         "ties": 0,
-        "wilcoxon_p": 0.0352783203125
+        "wilcoxon_p": 0.0352783203125,
+        "p_holm_m11": 0.14111328125
       },
       "GS-AssA": {
         "mean_a": 0.312,
@@ -1418,7 +1435,8 @@
         "wins": 12,
         "losses": 2,
         "ties": 0,
-        "wilcoxon_p": 0.0166015625
+        "wilcoxon_p": 0.0166015625,
+        "p_holm_m11": 0.0830078125
       },
       "Pitch@5m": {
         "mean_a": 0.3838,
@@ -1446,7 +1464,8 @@
         "wins": 4,
         "losses": 10,
         "ties": 0,
-        "wilcoxon_p": 0.12395016441234137
+        "wilcoxon_p": 0.12395016441234137,
+        "p_holm_m11": 0.31201171875
       },
       "GS-DetA": {
         "mean_a": 0.4332,
@@ -1474,7 +1493,8 @@
         "wins": 4,
         "losses": 10,
         "ties": 0,
-        "wilcoxon_p": 0.10400390625
+        "wilcoxon_p": 0.10400390625,
+        "p_holm_m11": 0.31201171875
       },
       "Unique IDs": {
         "mean_a": 59.2857,
@@ -1490,7 +1510,8 @@
         "ties": 0,
         "wilcoxon_p": 0.0009506753746210517,
         "wilcoxon_method": "approx (integer ties)",
-        "sign_test_exact_p": 0.000122
+        "sign_test_exact_p": 0.000122,
+        "p_holm_m11": 0.008556078371589466
       }
     }
   },

@@ -9,7 +9,7 @@ SoccerNet-Calibration (\texttt{test}) & 3{,}137 imgs & $Z{=}0$ pitch lines \& ci
 Soccana~V1 (\texttt{test} / local \texttt{val}) & 2{,}996 imgs & 3-class boxes (0 GK GT) & Local: 16 exact, 85 near-dup; Kaggle \texttt{YOLO26m}: \texttt{soccana\_dir} in train & Ball-fusion \& paired bootstrap (Tab.~\ref{tab:det_gt}) \\
 Broadcast suite (5$\times$30\,s clips) & 3{,}750 f & No track GT (13 pixel cuts) & 3 clips held out; 1 dev; 1 SN-GSR & Controlled ablation, cut \& color audits (Tab.~\ref{tab:controlled_ablation}--\ref{tab:v5_diag}) \\
 SN-GSR \texttt{valid} (HF archive, full) & 58 seqs (43{,}500\,f) & Official GS-HOTA / HOTA / IDF1 & \textbf{Overlap:} \texttt{RF-DETR} saw 44/58; \texttt{YOLO26m} val-only & Descriptive audit \& proxy correlations (Tab.~\ref{tab:soccernet_gsr}) \\
-SN-GSR \texttt{valid} (held-out subset) & \textbf{14 seqs (10{,}500\,f)} & Official GS-HOTA / HOTA / IDF1 & \textbf{0 train overlap} (\texttt{RF-DETR}/\texttt{OSNet}); \texttt{YOLO26m} val-only & Paired gluing \& EMA ablations (Tab.~\ref{tab:sngsr_comparison}, Fig.~\ref{fig:osnet_paired}) \\
+SN-GSR \texttt{valid} (held-out subset) & \textbf{14 seqs (10{,}500\,f)} & Official GS-HOTA / HOTA / IDF1 & \textbf{0 train overlap}; \texttt{YOLO26m}/\texttt{OSNet} ckpt-sel.\ only & Paired gluing \& EMA ablations (Tab.~\ref{tab:sngsr_comparison}, Fig.~\ref{fig:osnet_paired}) \\
 \bottomrule
 \end{tabular}%
 }
