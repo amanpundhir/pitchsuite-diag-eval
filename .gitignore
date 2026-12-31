@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+*.pt
+*.pth
+*.onnx
+*.engine
+*.mp4
+*.mkv
+*.zip

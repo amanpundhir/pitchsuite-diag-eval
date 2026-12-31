@@ -1,0 +1,3415 @@
+{
+  "eval_tag": "fastpath_v2_osnet_sngsr_glue_vel",
+  "status": "completed",
+  "n_total": 58,
+  "n_done": 58,
+  "elapsed_s": 7241.0,
+  "aggregate": {
+    "A_img_HOTA": {
+      "n": 58,
+      "mean": 0.5051,
+      "std": 0.0979,
+      "ci95_lo": 0.481,
+      "ci95_hi": 0.5315
+    },
+    "A_IDF1": {
+      "n": 58,
+      "mean": 0.5782,
+      "std": 0.1204,
+      "ci95_lo": 0.5485,
+      "ci95_hi": 0.6096
+    },
+    "A_GS_HOTA_5m": {
+      "n": 58,
+      "mean": 0.3668,
+      "std": 0.1183,
+      "ci95_lo": 0.3382,
+      "ci95_hi": 0.3947
+    },
+    "A_GS_DetA_5m": {
+      "n": 58,
+      "mean": 0.4265,
+      "std": 0.1583,
+      "ci95_lo": 0.3827,
+      "ci95_hi": 0.4637
+    },
+    "A_GS_AssA_5m": {
+      "n": 58,
+      "mean": 0.3295,
+      "std": 0.1163,
+      "ci95_lo": 0.3009,
+      "ci95_hi": 0.3615
+    },
+    "B_img_HOTA": {
+      "n": 58,
+      "mean": 0.5565,
+      "std": 0.1029,
+      "ci95_lo": 0.5311,
+      "ci95_hi": 0.5826
+    },
+    "B_IDF1": {
+      "n": 58,
+      "mean": 0.687,
+      "std": 0.1212,
+      "ci95_lo": 0.6548,
+      "ci95_hi": 0.7199
+    },
+    "B_GS_HOTA_5m": {
+      "n": 58,
+      "mean": 0.3954,
+      "std": 0.1303,
+      "ci95_lo": 0.3627,
+      "ci95_hi": 0.4276
+    },
+    "B_GS_DetA_5m": {
+      "n": 58,
+      "mean": 0.4265,
+      "std": 0.1583,
+      "ci95_lo": 0.3851,
+      "ci95_hi": 0.4679
+    },
+    "B_GS_AssA_5m": {
+      "n": 58,
+      "mean": 0.3791,
+      "std": 0.1313,
+      "ci95_lo": 0.3461,
+      "ci95_hi": 0.4141
+    },
+    "B_GS_LocA_5m": {
+      "n": 58,
+      "mean": 0.8286,
+      "std": 0.0376,
+      "ci95_lo": 0.8191,
+      "ci95_hi": 0.8381
+    },
+    "B_GS_Frag": {
+      "n": 58,
+      "mean": 238.1897,
+      "std": 135.6838,
+      "ci95_lo": 206.1198,
+      "ci95_hi": 271.1578
+    },
+    "B_pitch_HOTA_5m": {
+      "n": 58,
+      "mean": 0.4286,
+      "std": 0.1107,
+      "ci95_lo": 0.4,
+      "ci95_hi": 0.457
+    },
+    "B_unique_tracks": {
+      "n": 58,
+      "mean": 27.1207,
+      "std": 4.3813,
+      "ci95_lo": 26.0168,
+      "ci95_hi": 28.2931
+    }
+  },
+  "per_clip": [
+    {
+      "seq": "SNGS-021",
+      "worker": 1,
+      "sec": 490.6,
+      "merges": 23,
+      "A_unique_tracks": 49,
+      "B_unique_tracks": 26,
+      "A": {
+        "img": {
+          "HOTA": 0.6689,
+          "DetA": 0.7704,
+          "AssA": 0.5812,
+          "LocA": 0.8689,
+          "IDF1": 0.7618,
+          "Frag": 159,
+          "IDSW": 51
+        },
+        "gs": {
+          "HOTA": 0.5634,
+          "DetA": 0.6352,
+          "AssA": 0.5004,
+          "LocA": 0.8805,
+          "IDF1": 0.6563,
+          "Frag": 131,
+          "IDSW": 44
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.7362,
+          "DetA": 0.7704,
+          "AssA": 0.7038,
+          "LocA": 0.8689,
+          "IDF1": 0.8944,
+          "Frag": 153,
+          "IDSW": 36
+        },
+        "pitch": {
+          "HOTA": 0.6105,
+          "DetA": 0.6425,
+          "AssA": 0.5815,
+          "LocA": 0.8809,
+          "IDF1": 0.7682,
+          "Frag": 156,
+          "IDSW": 65
+        },
+        "gs": {
+          "HOTA": 0.6188,
+          "DetA": 0.6352,
+          "AssA": 0.6037,
+          "LocA": 0.8805,
+          "IDF1": 0.7724,
+          "Frag": 130,
+          "IDSW": 30
+        }
+      }
+    },
+    {
+      "seq": "SNGS-022",
+      "worker": 0,
+      "sec": 493.2,
+      "merges": 39,
+      "A_unique_tracks": 63,
+      "B_unique_tracks": 24,
+      "A": {
+        "img": {
+          "HOTA": 0.5798,
+          "DetA": 0.6957,
+          "AssA": 0.4836,
+          "LocA": 0.8293,
+          "IDF1": 0.7244,
+          "Frag": 149,
+          "IDSW": 58
+        },
+        "gs": {
+          "HOTA": 0.5544,
+          "DetA": 0.619,
+          "AssA": 0.4978,
+          "LocA": 0.8643,
+          "IDF1": 0.6386,
+          "Frag": 135,
+          "IDSW": 51
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6319,
+          "DetA": 0.6957,
+          "AssA": 0.5741,
+          "LocA": 0.8293,
+          "IDF1": 0.8019,
+          "Frag": 136,
+          "IDSW": 28
+        },
+        "pitch": {
+          "HOTA": 0.5857,
+          "DetA": 0.6311,
+          "AssA": 0.545,
+          "LocA": 0.8662,
+          "IDF1": 0.7132,
+          "Frag": 172,
+          "IDSW": 76
+        },
+        "gs": {
+          "HOTA": 0.5971,
+          "DetA": 0.619,
+          "AssA": 0.577,
+          "LocA": 0.8643,
+          "IDF1": 0.7206,
+          "Frag": 132,
+          "IDSW": 21
+        }
+      }
+    },
+    {
+      "seq": "SNGS-023",
+      "worker": 1,
+      "sec": 492.3,
+      "merges": 21,
+      "A_unique_tracks": 48,
+      "B_unique_tracks": 27,
+      "A": {
+        "img": {
+          "HOTA": 0.6404,
+          "DetA": 0.7808,
+          "AssA": 0.5262,
+          "LocA": 0.865,
+          "IDF1": 0.7287,
+          "Frag": 242,
+          "IDSW": 111
+        },
+        "gs": {
+          "HOTA": 0.3861,
+          "DetA": 0.4953,
+          "AssA": 0.3023,
+          "LocA": 0.8255,
+          "IDF1": 0.4676,
+          "Frag": 303,
+          "IDSW": 144
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6849,
+          "DetA": 0.7808,
+          "AssA": 0.6015,
+          "LocA": 0.865,
+          "IDF1": 0.8118,
+          "Frag": 233,
+          "IDSW": 100
+        },
+        "pitch": {
+          "HOTA": 0.3675,
+          "DetA": 0.5344,
+          "AssA": 0.2545,
+          "LocA": 0.839,
+          "IDF1": 0.467,
+          "Frag": 424,
+          "IDSW": 296
+        },
+        "gs": {
+          "HOTA": 0.4049,
+          "DetA": 0.4953,
+          "AssA": 0.332,
+          "LocA": 0.8255,
+          "IDF1": 0.5061,
+          "Frag": 301,
+          "IDSW": 140
+        }
+      }
+    },
+    {
+      "seq": "SNGS-024",
+      "worker": 0,
+      "sec": 483.0,
+      "merges": 51,
+      "A_unique_tracks": 73,
+      "B_unique_tracks": 22,
+      "A": {
+        "img": {
+          "HOTA": 0.465,
+          "DetA": 0.7057,
+          "AssA": 0.307,
+          "LocA": 0.8469,
+          "IDF1": 0.4834,
+          "Frag": 204,
+          "IDSW": 94
+        },
+        "gs": {
+          "HOTA": 0.3096,
+          "DetA": 0.4504,
+          "AssA": 0.2139,
+          "LocA": 0.7765,
+          "IDF1": 0.325,
+          "Frag": 248,
+          "IDSW": 93
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.5136,
+          "DetA": 0.7057,
+          "AssA": 0.3743,
+          "LocA": 0.8469,
+          "IDF1": 0.6229,
+          "Frag": 185,
+          "IDSW": 65
+        },
+        "pitch": {
+          "HOTA": 0.3242,
+          "DetA": 0.4679,
+          "AssA": 0.225,
+          "LocA": 0.7848,
+          "IDF1": 0.4153,
+          "Frag": 287,
+          "IDSW": 122
+        },
+        "gs": {
+          "HOTA": 0.3362,
+          "DetA": 0.4504,
+          "AssA": 0.2514,
+          "LocA": 0.7765,
+          "IDF1": 0.4232,
+          "Frag": 247,
+          "IDSW": 64
+        }
+      }
+    },
+    {
+      "seq": "SNGS-025",
+      "worker": 0,
+      "sec": 876.8,
+      "merges": 42,
+      "A_unique_tracks": 73,
+      "B_unique_tracks": 31,
+      "A": {
+        "img": {
+          "HOTA": 0.4934,
+          "DetA": 0.7075,
+          "AssA": 0.3451,
+          "LocA": 0.8539,
+          "IDF1": 0.5406,
+          "Frag": 223,
+          "IDSW": 119
+        },
+        "gs": {
+          "HOTA": 0.371,
+          "DetA": 0.5213,
+          "AssA": 0.2644,
+          "LocA": 0.8127,
+          "IDF1": 0.4365,
+          "Frag": 347,
+          "IDSW": 200
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.5433,
+          "DetA": 0.7075,
+          "AssA": 0.418,
+          "LocA": 0.8539,
+          "IDF1": 0.6613,
+          "Frag": 216,
+          "IDSW": 106
+        },
+        "pitch": {
+          "HOTA": 0.379,
+          "DetA": 0.5336,
+          "AssA": 0.2694,
+          "LocA": 0.819,
+          "IDF1": 0.5003,
+          "Frag": 543,
+          "IDSW": 407
+        },
+        "gs": {
+          "HOTA": 0.3966,
+          "DetA": 0.5213,
+          "AssA": 0.3019,
+          "LocA": 0.8127,
+          "IDF1": 0.5177,
+          "Frag": 346,
+          "IDSW": 188
+        }
+      }
+    },
+    {
+      "seq": "SNGS-026",
+      "worker": 1,
+      "sec": 857.0,
+      "merges": 19,
+      "A_unique_tracks": 42,
+      "B_unique_tracks": 23,
+      "A": {
+        "img": {
+          "HOTA": 0.665,
+          "DetA": 0.7534,
+          "AssA": 0.5871,
+          "LocA": 0.8528,
+          "IDF1": 0.758,
+          "Frag": 72,
+          "IDSW": 34
+        },
+        "gs": {
+          "HOTA": 0.5934,
+          "DetA": 0.6394,
+          "AssA": 0.5515,
+          "LocA": 0.8664,
+          "IDF1": 0.6678,
+          "Frag": 92,
+          "IDSW": 23
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.7192,
+          "DetA": 0.7534,
+          "AssA": 0.6866,
+          "LocA": 0.8528,
+          "IDF1": 0.8944,
+          "Frag": 71,
+          "IDSW": 23
+        },
+        "pitch": {
+          "HOTA": 0.61,
+          "DetA": 0.6463,
+          "AssA": 0.5759,
+          "LocA": 0.8698,
+          "IDF1": 0.756,
+          "Frag": 130,
+          "IDSW": 56
+        },
+        "gs": {
+          "HOTA": 0.6235,
+          "DetA": 0.6394,
+          "AssA": 0.6082,
+          "LocA": 0.8664,
+          "IDF1": 0.7668,
+          "Frag": 91,
+          "IDSW": 11
+        }
+      }
+    },
+    {
+      "seq": "SNGS-027",
+      "worker": 2,
+      "sec": 886.9,
+      "merges": 34,
+      "A_unique_tracks": 61,
+      "B_unique_tracks": 27,
+      "A": {
+        "img": {
+          "HOTA": 0.4523,
+          "DetA": 0.6929,
+          "AssA": 0.2978,
+          "LocA": 0.8527,
+          "IDF1": 0.4878,
+          "Frag": 390,
+          "IDSW": 226
+        },
+        "gs": {
+          "HOTA": 0.3522,
+          "DetA": 0.5522,
+          "AssA": 0.2255,
+          "LocA": 0.828,
+          "IDF1": 0.3861,
+          "Frag": 592,
+          "IDSW": 372
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.4826,
+          "DetA": 0.6929,
+          "AssA": 0.3379,
+          "LocA": 0.8527,
+          "IDF1": 0.5614,
+          "Frag": 384,
+          "IDSW": 212
+        },
+        "pitch": {
+          "HOTA": 0.3525,
+          "DetA": 0.5818,
+          "AssA": 0.2141,
+          "LocA": 0.8413,
+          "IDF1": 0.421,
+          "Frag": 842,
+          "IDSW": 665
+        },
+        "gs": {
+          "HOTA": 0.3754,
+          "DetA": 0.5522,
+          "AssA": 0.2559,
+          "LocA": 0.828,
+          "IDF1": 0.449,
+          "Frag": 590,
+          "IDSW": 360
+        }
+      }
+    },
+    {
+      "seq": "SNGS-028",
+      "worker": 3,
+      "sec": 866.6,
+      "merges": 24,
+      "A_unique_tracks": 48,
+      "B_unique_tracks": 24,
+      "A": {
+        "img": {
+          "HOTA": 0.5802,
+          "DetA": 0.7242,
+          "AssA": 0.4649,
+          "LocA": 0.8412,
+          "IDF1": 0.6895,
+          "Frag": 111,
+          "IDSW": 39
+        },
+        "gs": {
+          "HOTA": 0.4789,
+          "DetA": 0.5505,
+          "AssA": 0.4189,
+          "LocA": 0.8372,
+          "IDF1": 0.5733,
+          "Frag": 118,
+          "IDSW": 36
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6125,
+          "DetA": 0.7242,
+          "AssA": 0.5182,
+          "LocA": 0.8412,
+          "IDF1": 0.7944,
+          "Frag": 104,
+          "IDSW": 25
+        },
+        "pitch": {
+          "HOTA": 0.4844,
+          "DetA": 0.565,
+          "AssA": 0.4167,
+          "LocA": 0.841,
+          "IDF1": 0.6441,
+          "Frag": 158,
+          "IDSW": 79
+        },
+        "gs": {
+          "HOTA": 0.4939,
+          "DetA": 0.5505,
+          "AssA": 0.4442,
+          "LocA": 0.8372,
+          "IDF1": 0.6457,
+          "Frag": 118,
+          "IDSW": 24
+        }
+      }
+    },
+    {
+      "seq": "SNGS-029",
+      "worker": 4,
+      "sec": 872.1,
+      "merges": 31,
+      "A_unique_tracks": 54,
+      "B_unique_tracks": 23,
+      "A": {
+        "img": {
+          "HOTA": 0.5684,
+          "DetA": 0.7076,
+          "AssA": 0.4569,
+          "LocA": 0.8516,
+          "IDF1": 0.665,
+          "Frag": 187,
+          "IDSW": 48
+        },
+        "gs": {
+          "HOTA": 0.4425,
+          "DetA": 0.4419,
+          "AssA": 0.4445,
+          "LocA": 0.8237,
+          "IDF1": 0.5759,
+          "Frag": 98,
+          "IDSW": 34
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6927,
+          "DetA": 0.7076,
+          "AssA": 0.6784,
+          "LocA": 0.8516,
+          "IDF1": 0.8714,
+          "Frag": 176,
+          "IDSW": 23
+        },
+        "pitch": {
+          "HOTA": 0.4419,
+          "DetA": 0.4435,
+          "AssA": 0.4411,
+          "LocA": 0.8247,
+          "IDF1": 0.6354,
+          "Frag": 124,
+          "IDSW": 44
+        },
+        "gs": {
+          "HOTA": 0.447,
+          "DetA": 0.4419,
+          "AssA": 0.453,
+          "LocA": 0.8237,
+          "IDF1": 0.6414,
+          "Frag": 96,
+          "IDSW": 17
+        }
+      }
+    },
+    {
+      "seq": "SNGS-030",
+      "worker": 5,
+      "sec": 885.2,
+      "merges": 18,
+      "A_unique_tracks": 44,
+      "B_unique_tracks": 26,
+      "A": {
+        "img": {
+          "HOTA": 0.5161,
+          "DetA": 0.7226,
+          "AssA": 0.3703,
+          "LocA": 0.8486,
+          "IDF1": 0.5872,
+          "Frag": 230,
+          "IDSW": 127
+        },
+        "gs": {
+          "HOTA": 0.4694,
+          "DetA": 0.6746,
+          "AssA": 0.3268,
+          "LocA": 0.88,
+          "IDF1": 0.5292,
+          "Frag": 304,
+          "IDSW": 204
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.5328,
+          "DetA": 0.7226,
+          "AssA": 0.3942,
+          "LocA": 0.8486,
+          "IDF1": 0.615,
+          "Frag": 224,
+          "IDSW": 117
+        },
+        "pitch": {
+          "HOTA": 0.4672,
+          "DetA": 0.6879,
+          "AssA": 0.3174,
+          "LocA": 0.8845,
+          "IDF1": 0.5355,
+          "Frag": 426,
+          "IDSW": 315
+        },
+        "gs": {
+          "HOTA": 0.4807,
+          "DetA": 0.6746,
+          "AssA": 0.3427,
+          "LocA": 0.88,
+          "IDF1": 0.5523,
+          "Frag": 304,
+          "IDSW": 194
+        }
+      }
+    },
+    {
+      "seq": "SNGS-031",
+      "worker": 1,
+      "sec": 825.4,
+      "merges": 54,
+      "A_unique_tracks": 77,
+      "B_unique_tracks": 23,
+      "A": {
+        "img": {
+          "HOTA": 0.4825,
+          "DetA": 0.6806,
+          "AssA": 0.3431,
+          "LocA": 0.8411,
+          "IDF1": 0.517,
+          "Frag": 229,
+          "IDSW": 87
+        },
+        "gs": {
+          "HOTA": 0.3616,
+          "DetA": 0.4788,
+          "AssA": 0.2733,
+          "LocA": 0.8169,
+          "IDF1": 0.4094,
+          "Frag": 252,
+          "IDSW": 86
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6116,
+          "DetA": 0.6806,
+          "AssA": 0.55,
+          "LocA": 0.8411,
+          "IDF1": 0.7526,
+          "Frag": 214,
+          "IDSW": 54
+        },
+        "pitch": {
+          "HOTA": 0.4292,
+          "DetA": 0.495,
+          "AssA": 0.3724,
+          "LocA": 0.8203,
+          "IDF1": 0.5656,
+          "Frag": 303,
+          "IDSW": 142
+        },
+        "gs": {
+          "HOTA": 0.4439,
+          "DetA": 0.4788,
+          "AssA": 0.4115,
+          "LocA": 0.8169,
+          "IDF1": 0.5728,
+          "Frag": 244,
+          "IDSW": 55
+        }
+      }
+    },
+    {
+      "seq": "SNGS-032",
+      "worker": 3,
+      "sec": 819.3,
+      "merges": 21,
+      "A_unique_tracks": 49,
+      "B_unique_tracks": 28,
+      "A": {
+        "img": {
+          "HOTA": 0.5957,
+          "DetA": 0.6999,
+          "AssA": 0.5077,
+          "LocA": 0.8326,
+          "IDF1": 0.681,
+          "Frag": 271,
+          "IDSW": 45
+        },
+        "gs": {
+          "HOTA": 0.4464,
+          "DetA": 0.5144,
+          "AssA": 0.3883,
+          "LocA": 0.8105,
+          "IDF1": 0.5414,
+          "Frag": 148,
+          "IDSW": 41
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6801,
+          "DetA": 0.6999,
+          "AssA": 0.6614,
+          "LocA": 0.8326,
+          "IDF1": 0.8408,
+          "Frag": 266,
+          "IDSW": 27
+        },
+        "pitch": {
+          "HOTA": 0.5089,
+          "DetA": 0.5328,
+          "AssA": 0.4869,
+          "LocA": 0.8154,
+          "IDF1": 0.6648,
+          "Frag": 178,
+          "IDSW": 61
+        },
+        "gs": {
+          "HOTA": 0.5157,
+          "DetA": 0.5144,
+          "AssA": 0.5178,
+          "LocA": 0.8105,
+          "IDF1": 0.6685,
+          "Frag": 145,
+          "IDSW": 23
+        }
+      }
+    },
+    {
+      "seq": "SNGS-033",
+      "worker": 0,
+      "sec": 803.9,
+      "merges": 23,
+      "A_unique_tracks": 60,
+      "B_unique_tracks": 37,
+      "A": {
+        "img": {
+          "HOTA": 0.4812,
+          "DetA": 0.6083,
+          "AssA": 0.3817,
+          "LocA": 0.8515,
+          "IDF1": 0.5337,
+          "Frag": 288,
+          "IDSW": 61
+        },
+        "gs": {
+          "HOTA": 0.3978,
+          "DetA": 0.4708,
+          "AssA": 0.3373,
+          "LocA": 0.8096,
+          "IDF1": 0.4816,
+          "Frag": 126,
+          "IDSW": 45
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.5233,
+          "DetA": 0.6083,
+          "AssA": 0.4509,
+          "LocA": 0.8515,
+          "IDF1": 0.6398,
+          "Frag": 287,
+          "IDSW": 52
+        },
+        "pitch": {
+          "HOTA": 0.4285,
+          "DetA": 0.4892,
+          "AssA": 0.3762,
+          "LocA": 0.8115,
+          "IDF1": 0.5667,
+          "Frag": 148,
+          "IDSW": 61
+        },
+        "gs": {
+          "HOTA": 0.4302,
+          "DetA": 0.4708,
+          "AssA": 0.394,
+          "LocA": 0.8096,
+          "IDF1": 0.5688,
+          "Frag": 126,
+          "IDSW": 35
+        }
+      }
+    },
+    {
+      "seq": "SNGS-034",
+      "worker": 4,
+      "sec": 885.5,
+      "merges": 9,
+      "A_unique_tracks": 31,
+      "B_unique_tracks": 22,
+      "A": {
+        "img": {
+          "HOTA": 0.5419,
+          "DetA": 0.7351,
+          "AssA": 0.4005,
+          "LocA": 0.8686,
+          "IDF1": 0.6085,
+          "Frag": 371,
+          "IDSW": 163
+        },
+        "gs": {
+          "HOTA": 0.4174,
+          "DetA": 0.6227,
+          "AssA": 0.2801,
+          "LocA": 0.8457,
+          "IDF1": 0.4928,
+          "Frag": 529,
+          "IDSW": 361
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.543,
+          "DetA": 0.7351,
+          "AssA": 0.4021,
+          "LocA": 0.8686,
+          "IDF1": 0.6235,
+          "Frag": 371,
+          "IDSW": 161
+        },
+        "pitch": {
+          "HOTA": 0.3961,
+          "DetA": 0.6275,
+          "AssA": 0.2503,
+          "LocA": 0.8528,
+          "IDF1": 0.4891,
+          "Frag": 653,
+          "IDSW": 501
+        },
+        "gs": {
+          "HOTA": 0.4171,
+          "DetA": 0.6227,
+          "AssA": 0.2796,
+          "LocA": 0.8457,
+          "IDF1": 0.5072,
+          "Frag": 529,
+          "IDSW": 359
+        }
+      }
+    },
+    {
+      "seq": "SNGS-035",
+      "worker": 2,
+      "sec": 830.6,
+      "merges": 15,
+      "A_unique_tracks": 39,
+      "B_unique_tracks": 24,
+      "A": {
+        "img": {
+          "HOTA": 0.5984,
+          "DetA": 0.7164,
+          "AssA": 0.5003,
+          "LocA": 0.8422,
+          "IDF1": 0.6904,
+          "Frag": 165,
+          "IDSW": 32
+        },
+        "gs": {
+          "HOTA": 0.3106,
+          "DetA": 0.2551,
+          "AssA": 0.3782,
+          "LocA": 0.8558,
+          "IDF1": 0.4359,
+          "Frag": 70,
+          "IDSW": 4
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6392,
+          "DetA": 0.7164,
+          "AssA": 0.5706,
+          "LocA": 0.8422,
+          "IDF1": 0.7691,
+          "Frag": 164,
+          "IDSW": 25
+        },
+        "pitch": {
+          "HOTA": 0.2869,
+          "DetA": 0.2568,
+          "AssA": 0.3206,
+          "LocA": 0.8592,
+          "IDF1": 0.4398,
+          "Frag": 82,
+          "IDSW": 20
+        },
+        "gs": {
+          "HOTA": 0.2907,
+          "DetA": 0.2551,
+          "AssA": 0.3314,
+          "LocA": 0.8558,
+          "IDF1": 0.4408,
+          "Frag": 70,
+          "IDSW": 3
+        }
+      }
+    },
+    {
+      "seq": "SNGS-036",
+      "worker": 5,
+      "sec": 839.8,
+      "merges": 7,
+      "A_unique_tracks": 32,
+      "B_unique_tracks": 25,
+      "A": {
+        "img": {
+          "HOTA": 0.6864,
+          "DetA": 0.6668,
+          "AssA": 0.7071,
+          "LocA": 0.8532,
+          "IDF1": 0.8259,
+          "Frag": 144,
+          "IDSW": 25
+        },
+        "gs": {
+          "HOTA": 0.5606,
+          "DetA": 0.5204,
+          "AssA": 0.6051,
+          "LocA": 0.8581,
+          "IDF1": 0.6607,
+          "Frag": 151,
+          "IDSW": 31
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6925,
+          "DetA": 0.6668,
+          "AssA": 0.7196,
+          "LocA": 0.8532,
+          "IDF1": 0.8463,
+          "Frag": 140,
+          "IDSW": 20
+        },
+        "pitch": {
+          "HOTA": 0.5716,
+          "DetA": 0.5559,
+          "AssA": 0.5897,
+          "LocA": 0.8546,
+          "IDF1": 0.6977,
+          "Frag": 183,
+          "IDSW": 49
+        },
+        "gs": {
+          "HOTA": 0.5644,
+          "DetA": 0.5204,
+          "AssA": 0.6133,
+          "LocA": 0.8581,
+          "IDF1": 0.6773,
+          "Frag": 148,
+          "IDSW": 26
+        }
+      }
+    },
+    {
+      "seq": "SNGS-037",
+      "worker": 0,
+      "sec": 855.3,
+      "merges": 44,
+      "A_unique_tracks": 71,
+      "B_unique_tracks": 27,
+      "A": {
+        "img": {
+          "HOTA": 0.4792,
+          "DetA": 0.7323,
+          "AssA": 0.3147,
+          "LocA": 0.8662,
+          "IDF1": 0.4919,
+          "Frag": 150,
+          "IDSW": 76
+        },
+        "gs": {
+          "HOTA": 0.3893,
+          "DetA": 0.5138,
+          "AssA": 0.2973,
+          "LocA": 0.8545,
+          "IDF1": 0.4326,
+          "Frag": 161,
+          "IDSW": 76
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6175,
+          "DetA": 0.7323,
+          "AssA": 0.521,
+          "LocA": 0.8662,
+          "IDF1": 0.739,
+          "Frag": 122,
+          "IDSW": 37
+        },
+        "pitch": {
+          "HOTA": 0.426,
+          "DetA": 0.529,
+          "AssA": 0.344,
+          "LocA": 0.857,
+          "IDF1": 0.5263,
+          "Frag": 205,
+          "IDSW": 103
+        },
+        "gs": {
+          "HOTA": 0.4354,
+          "DetA": 0.5138,
+          "AssA": 0.3695,
+          "LocA": 0.8545,
+          "IDF1": 0.5302,
+          "Frag": 158,
+          "IDSW": 46
+        }
+      }
+    },
+    {
+      "seq": "SNGS-038",
+      "worker": 1,
+      "sec": 783.4,
+      "merges": 10,
+      "A_unique_tracks": 29,
+      "B_unique_tracks": 19,
+      "A": {
+        "img": {
+          "HOTA": 0.6883,
+          "DetA": 0.757,
+          "AssA": 0.6284,
+          "LocA": 0.8656,
+          "IDF1": 0.7946,
+          "Frag": 200,
+          "IDSW": 73
+        },
+        "gs": {
+          "HOTA": 0.3091,
+          "DetA": 0.2054,
+          "AssA": 0.4853,
+          "LocA": 0.8347,
+          "IDF1": 0.284,
+          "Frag": 106,
+          "IDSW": 41
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6978,
+          "DetA": 0.757,
+          "AssA": 0.6457,
+          "LocA": 0.8656,
+          "IDF1": 0.8191,
+          "Frag": 200,
+          "IDSW": 70
+        },
+        "pitch": {
+          "HOTA": 0.7072,
+          "DetA": 0.7714,
+          "AssA": 0.6499,
+          "LocA": 0.9142,
+          "IDF1": 0.7803,
+          "Frag": 203,
+          "IDSW": 100
+        },
+        "gs": {
+          "HOTA": 0.3102,
+          "DetA": 0.2054,
+          "AssA": 0.4886,
+          "LocA": 0.8347,
+          "IDF1": 0.2859,
+          "Frag": 106,
+          "IDSW": 40
+        }
+      }
+    },
+    {
+      "seq": "SNGS-039",
+      "worker": 3,
+      "sec": 850.3,
+      "merges": 41,
+      "A_unique_tracks": 74,
+      "B_unique_tracks": 33,
+      "A": {
+        "img": {
+          "HOTA": 0.3303,
+          "DetA": 0.5464,
+          "AssA": 0.2001,
+          "LocA": 0.8377,
+          "IDF1": 0.3884,
+          "Frag": 436,
+          "IDSW": 202
+        },
+        "gs": {
+          "HOTA": 0.2842,
+          "DetA": 0.426,
+          "AssA": 0.1904,
+          "LocA": 0.8488,
+          "IDF1": 0.3268,
+          "Frag": 386,
+          "IDSW": 183
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.3955,
+          "DetA": 0.5464,
+          "AssA": 0.2865,
+          "LocA": 0.8377,
+          "IDF1": 0.5084,
+          "Frag": 391,
+          "IDSW": 147
+        },
+        "pitch": {
+          "HOTA": 0.3345,
+          "DetA": 0.479,
+          "AssA": 0.2339,
+          "LocA": 0.8543,
+          "IDF1": 0.4188,
+          "Frag": 461,
+          "IDSW": 230
+        },
+        "gs": {
+          "HOTA": 0.3367,
+          "DetA": 0.426,
+          "AssA": 0.2663,
+          "LocA": 0.8488,
+          "IDF1": 0.4268,
+          "Frag": 350,
+          "IDSW": 132
+        }
+      }
+    },
+    {
+      "seq": "SNGS-040",
+      "worker": 2,
+      "sec": 834.3,
+      "merges": 35,
+      "A_unique_tracks": 61,
+      "B_unique_tracks": 26,
+      "A": {
+        "img": {
+          "HOTA": 0.3311,
+          "DetA": 0.5186,
+          "AssA": 0.2119,
+          "LocA": 0.8182,
+          "IDF1": 0.411,
+          "Frag": 568,
+          "IDSW": 217
+        },
+        "gs": {
+          "HOTA": 0.2668,
+          "DetA": 0.3841,
+          "AssA": 0.1863,
+          "LocA": 0.8319,
+          "IDF1": 0.3165,
+          "Frag": 532,
+          "IDSW": 219
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.3525,
+          "DetA": 0.5186,
+          "AssA": 0.2401,
+          "LocA": 0.8182,
+          "IDF1": 0.458,
+          "Frag": 562,
+          "IDSW": 206
+        },
+        "pitch": {
+          "HOTA": 0.2751,
+          "DetA": 0.4541,
+          "AssA": 0.1676,
+          "LocA": 0.8417,
+          "IDF1": 0.3386,
+          "Frag": 735,
+          "IDSW": 415
+        },
+        "gs": {
+          "HOTA": 0.2794,
+          "DetA": 0.3841,
+          "AssA": 0.204,
+          "LocA": 0.8319,
+          "IDF1": 0.3462,
+          "Frag": 527,
+          "IDSW": 205
+        }
+      }
+    },
+    {
+      "seq": "SNGS-041",
+      "worker": 5,
+      "sec": 808.7,
+      "merges": 20,
+      "A_unique_tracks": 44,
+      "B_unique_tracks": 24,
+      "A": {
+        "img": {
+          "HOTA": 0.5295,
+          "DetA": 0.6061,
+          "AssA": 0.4628,
+          "LocA": 0.8531,
+          "IDF1": 0.6381,
+          "Frag": 264,
+          "IDSW": 74
+        },
+        "gs": {
+          "HOTA": 0.3648,
+          "DetA": 0.3624,
+          "AssA": 0.3675,
+          "LocA": 0.8332,
+          "IDF1": 0.4387,
+          "Frag": 216,
+          "IDSW": 54
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.5704,
+          "DetA": 0.6061,
+          "AssA": 0.5369,
+          "LocA": 0.8531,
+          "IDF1": 0.7271,
+          "Frag": 257,
+          "IDSW": 60
+        },
+        "pitch": {
+          "HOTA": 0.4313,
+          "DetA": 0.4554,
+          "AssA": 0.4087,
+          "LocA": 0.8352,
+          "IDF1": 0.5664,
+          "Frag": 259,
+          "IDSW": 69
+        },
+        "gs": {
+          "HOTA": 0.3873,
+          "DetA": 0.3624,
+          "AssA": 0.4139,
+          "LocA": 0.8332,
+          "IDF1": 0.4953,
+          "Frag": 216,
+          "IDSW": 45
+        }
+      }
+    },
+    {
+      "seq": "SNGS-042",
+      "worker": 4,
+      "sec": 899.0,
+      "merges": 28,
+      "A_unique_tracks": 57,
+      "B_unique_tracks": 29,
+      "A": {
+        "img": {
+          "HOTA": 0.4797,
+          "DetA": 0.6169,
+          "AssA": 0.3733,
+          "LocA": 0.8379,
+          "IDF1": 0.5476,
+          "Frag": 612,
+          "IDSW": 372
+        },
+        "gs": {
+          "HOTA": 0.3779,
+          "DetA": 0.3595,
+          "AssA": 0.3971,
+          "LocA": 0.9057,
+          "IDF1": 0.3813,
+          "Frag": 359,
+          "IDSW": 151
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.4929,
+          "DetA": 0.6169,
+          "AssA": 0.3941,
+          "LocA": 0.8379,
+          "IDF1": 0.5954,
+          "Frag": 610,
+          "IDSW": 365
+        },
+        "pitch": {
+          "HOTA": 0.4963,
+          "DetA": 0.6258,
+          "AssA": 0.3937,
+          "LocA": 0.9019,
+          "IDF1": 0.5469,
+          "Frag": 667,
+          "IDSW": 428
+        },
+        "gs": {
+          "HOTA": 0.387,
+          "DetA": 0.3595,
+          "AssA": 0.4165,
+          "LocA": 0.9057,
+          "IDF1": 0.4183,
+          "Frag": 359,
+          "IDSW": 142
+        }
+      }
+    },
+    {
+      "seq": "SNGS-043",
+      "worker": 1,
+      "sec": 778.5,
+      "merges": 33,
+      "A_unique_tracks": 62,
+      "B_unique_tracks": 29,
+      "A": {
+        "img": {
+          "HOTA": 0.4351,
+          "DetA": 0.5577,
+          "AssA": 0.3397,
+          "LocA": 0.8152,
+          "IDF1": 0.55,
+          "Frag": 453,
+          "IDSW": 136
+        },
+        "gs": {
+          "HOTA": 0.325,
+          "DetA": 0.3919,
+          "AssA": 0.2698,
+          "LocA": 0.8123,
+          "IDF1": 0.3952,
+          "Frag": 395,
+          "IDSW": 92
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.4512,
+          "DetA": 0.5577,
+          "AssA": 0.3654,
+          "LocA": 0.8152,
+          "IDF1": 0.5924,
+          "Frag": 453,
+          "IDSW": 133
+        },
+        "pitch": {
+          "HOTA": 0.3578,
+          "DetA": 0.4749,
+          "AssA": 0.2699,
+          "LocA": 0.8247,
+          "IDF1": 0.4741,
+          "Frag": 536,
+          "IDSW": 240
+        },
+        "gs": {
+          "HOTA": 0.3389,
+          "DetA": 0.3919,
+          "AssA": 0.2933,
+          "LocA": 0.8123,
+          "IDF1": 0.4312,
+          "Frag": 395,
+          "IDSW": 89
+        }
+      }
+    },
+    {
+      "seq": "SNGS-044",
+      "worker": 0,
+      "sec": 799.2,
+      "merges": 19,
+      "A_unique_tracks": 45,
+      "B_unique_tracks": 26,
+      "A": {
+        "img": {
+          "HOTA": 0.4464,
+          "DetA": 0.5193,
+          "AssA": 0.3838,
+          "LocA": 0.8435,
+          "IDF1": 0.562,
+          "Frag": 340,
+          "IDSW": 49
+        },
+        "gs": {
+          "HOTA": 0.2545,
+          "DetA": 0.2696,
+          "AssA": 0.241,
+          "LocA": 0.7823,
+          "IDF1": 0.3176,
+          "Frag": 282,
+          "IDSW": 53
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.4652,
+          "DetA": 0.5193,
+          "AssA": 0.4168,
+          "LocA": 0.8435,
+          "IDF1": 0.6155,
+          "Frag": 340,
+          "IDSW": 39
+        },
+        "pitch": {
+          "HOTA": 0.2584,
+          "DetA": 0.3386,
+          "AssA": 0.1975,
+          "LocA": 0.795,
+          "IDF1": 0.3486,
+          "Frag": 467,
+          "IDSW": 235
+        },
+        "gs": {
+          "HOTA": 0.2635,
+          "DetA": 0.2696,
+          "AssA": 0.2578,
+          "LocA": 0.7823,
+          "IDF1": 0.3407,
+          "Frag": 282,
+          "IDSW": 46
+        }
+      }
+    },
+    {
+      "seq": "SNGS-045",
+      "worker": 3,
+      "sec": 798.2,
+      "merges": 28,
+      "A_unique_tracks": 51,
+      "B_unique_tracks": 23,
+      "A": {
+        "img": {
+          "HOTA": 0.3773,
+          "DetA": 0.4749,
+          "AssA": 0.2999,
+          "LocA": 0.831,
+          "IDF1": 0.4594,
+          "Frag": 150,
+          "IDSW": 72
+        },
+        "gs": {
+          "HOTA": 0.3223,
+          "DetA": 0.3206,
+          "AssA": 0.3243,
+          "LocA": 0.8608,
+          "IDF1": 0.3714,
+          "Frag": 102,
+          "IDSW": 56
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.4598,
+          "DetA": 0.4749,
+          "AssA": 0.4454,
+          "LocA": 0.831,
+          "IDF1": 0.6282,
+          "Frag": 147,
+          "IDSW": 53
+        },
+        "pitch": {
+          "HOTA": 0.4031,
+          "DetA": 0.3954,
+          "AssA": 0.4111,
+          "LocA": 0.8561,
+          "IDF1": 0.5559,
+          "Frag": 147,
+          "IDSW": 64
+        },
+        "gs": {
+          "HOTA": 0.382,
+          "DetA": 0.3206,
+          "AssA": 0.4553,
+          "LocA": 0.8608,
+          "IDF1": 0.5126,
+          "Frag": 100,
+          "IDSW": 39
+        }
+      }
+    },
+    {
+      "seq": "SNGS-046",
+      "worker": 5,
+      "sec": 821.0,
+      "merges": 52,
+      "A_unique_tracks": 79,
+      "B_unique_tracks": 27,
+      "A": {
+        "img": {
+          "HOTA": 0.3051,
+          "DetA": 0.4708,
+          "AssA": 0.198,
+          "LocA": 0.8247,
+          "IDF1": 0.3437,
+          "Frag": 382,
+          "IDSW": 169
+        },
+        "gs": {
+          "HOTA": 0.1001,
+          "DetA": 0.0975,
+          "AssA": 0.1054,
+          "LocA": 0.7714,
+          "IDF1": 0.0985,
+          "Frag": 178,
+          "IDSW": 99
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.3693,
+          "DetA": 0.4708,
+          "AssA": 0.2898,
+          "LocA": 0.8247,
+          "IDF1": 0.4782,
+          "Frag": 353,
+          "IDSW": 128
+        },
+        "pitch": {
+          "HOTA": 0.3132,
+          "DetA": 0.4072,
+          "AssA": 0.2416,
+          "LocA": 0.8443,
+          "IDF1": 0.3947,
+          "Frag": 364,
+          "IDSW": 173
+        },
+        "gs": {
+          "HOTA": 0.1046,
+          "DetA": 0.0975,
+          "AssA": 0.1144,
+          "LocA": 0.7714,
+          "IDF1": 0.1082,
+          "Frag": 172,
+          "IDSW": 88
+        }
+      }
+    },
+    {
+      "seq": "SNGS-047",
+      "worker": 2,
+      "sec": 833.1,
+      "merges": 61,
+      "A_unique_tracks": 89,
+      "B_unique_tracks": 28,
+      "A": {
+        "img": {
+          "HOTA": 0.3549,
+          "DetA": 0.588,
+          "AssA": 0.2144,
+          "LocA": 0.8461,
+          "IDF1": 0.3878,
+          "Frag": 441,
+          "IDSW": 231
+        },
+        "gs": {
+          "HOTA": 0.2565,
+          "DetA": 0.3977,
+          "AssA": 0.1656,
+          "LocA": 0.8379,
+          "IDF1": 0.2487,
+          "Frag": 375,
+          "IDSW": 145
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.4091,
+          "DetA": 0.588,
+          "AssA": 0.2848,
+          "LocA": 0.8461,
+          "IDF1": 0.5138,
+          "Frag": 419,
+          "IDSW": 190
+        },
+        "pitch": {
+          "HOTA": 0.2872,
+          "DetA": 0.4515,
+          "AssA": 0.183,
+          "LocA": 0.845,
+          "IDF1": 0.3287,
+          "Frag": 485,
+          "IDSW": 254
+        },
+        "gs": {
+          "HOTA": 0.2904,
+          "DetA": 0.3977,
+          "AssA": 0.2121,
+          "LocA": 0.8379,
+          "IDF1": 0.3375,
+          "Frag": 371,
+          "IDSW": 115
+        }
+      }
+    },
+    {
+      "seq": "SNGS-048",
+      "worker": 4,
+      "sec": 769.5,
+      "merges": 27,
+      "A_unique_tracks": 60,
+      "B_unique_tracks": 33,
+      "A": {
+        "img": {
+          "HOTA": 0.5304,
+          "DetA": 0.629,
+          "AssA": 0.4475,
+          "LocA": 0.8312,
+          "IDF1": 0.644,
+          "Frag": 358,
+          "IDSW": 182
+        },
+        "gs": {
+          "HOTA": 0.3317,
+          "DetA": 0.3005,
+          "AssA": 0.3676,
+          "LocA": 0.8141,
+          "IDF1": 0.4047,
+          "Frag": 227,
+          "IDSW": 110
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.5695,
+          "DetA": 0.629,
+          "AssA": 0.5156,
+          "LocA": 0.8312,
+          "IDF1": 0.7327,
+          "Frag": 310,
+          "IDSW": 122
+        },
+        "pitch": {
+          "HOTA": 0.3915,
+          "DetA": 0.4358,
+          "AssA": 0.3526,
+          "LocA": 0.8267,
+          "IDF1": 0.5194,
+          "Frag": 317,
+          "IDSW": 120
+        },
+        "gs": {
+          "HOTA": 0.345,
+          "DetA": 0.3005,
+          "AssA": 0.3971,
+          "LocA": 0.8141,
+          "IDF1": 0.4456,
+          "Frag": 197,
+          "IDSW": 65
+        }
+      }
+    },
+    {
+      "seq": "SNGS-049",
+      "worker": 1,
+      "sec": 726.2,
+      "merges": 25,
+      "A_unique_tracks": 50,
+      "B_unique_tracks": 25,
+      "A": {
+        "img": {
+          "HOTA": 0.4877,
+          "DetA": 0.4943,
+          "AssA": 0.4813,
+          "LocA": 0.8143,
+          "IDF1": 0.6154,
+          "Frag": 309,
+          "IDSW": 114
+        },
+        "gs": {
+          "HOTA": 0.2366,
+          "DetA": 0.2376,
+          "AssA": 0.2357,
+          "LocA": 0.7641,
+          "IDF1": 0.3003,
+          "Frag": 267,
+          "IDSW": 86
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.4948,
+          "DetA": 0.4943,
+          "AssA": 0.4955,
+          "LocA": 0.8143,
+          "IDF1": 0.6614,
+          "Frag": 306,
+          "IDSW": 104
+        },
+        "pitch": {
+          "HOTA": 0.2711,
+          "DetA": 0.2979,
+          "AssA": 0.2471,
+          "LocA": 0.7725,
+          "IDF1": 0.3721,
+          "Frag": 368,
+          "IDSW": 168
+        },
+        "gs": {
+          "HOTA": 0.2389,
+          "DetA": 0.2376,
+          "AssA": 0.2403,
+          "LocA": 0.7641,
+          "IDF1": 0.3181,
+          "Frag": 266,
+          "IDSW": 77
+        }
+      }
+    },
+    {
+      "seq": "SNGS-050",
+      "worker": 0,
+      "sec": 818.9,
+      "merges": 63,
+      "A_unique_tracks": 96,
+      "B_unique_tracks": 33,
+      "A": {
+        "img": {
+          "HOTA": 0.3246,
+          "DetA": 0.549,
+          "AssA": 0.1926,
+          "LocA": 0.837,
+          "IDF1": 0.3374,
+          "Frag": 576,
+          "IDSW": 348
+        },
+        "gs": {
+          "HOTA": 0.2586,
+          "DetA": 0.4111,
+          "AssA": 0.1632,
+          "LocA": 0.8274,
+          "IDF1": 0.2723,
+          "Frag": 609,
+          "IDSW": 367
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.3428,
+          "DetA": 0.549,
+          "AssA": 0.2147,
+          "LocA": 0.837,
+          "IDF1": 0.4039,
+          "Frag": 555,
+          "IDSW": 317
+        },
+        "pitch": {
+          "HOTA": 0.2705,
+          "DetA": 0.464,
+          "AssA": 0.1581,
+          "LocA": 0.8361,
+          "IDF1": 0.3073,
+          "Frag": 851,
+          "IDSW": 581
+        },
+        "gs": {
+          "HOTA": 0.2728,
+          "DetA": 0.4111,
+          "AssA": 0.1815,
+          "LocA": 0.8274,
+          "IDF1": 0.3266,
+          "Frag": 595,
+          "IDSW": 337
+        }
+      }
+    },
+    {
+      "seq": "SNGS-051",
+      "worker": 3,
+      "sec": 752.1,
+      "merges": 26,
+      "A_unique_tracks": 60,
+      "B_unique_tracks": 34,
+      "A": {
+        "img": {
+          "HOTA": 0.4387,
+          "DetA": 0.5156,
+          "AssA": 0.3744,
+          "LocA": 0.8034,
+          "IDF1": 0.5465,
+          "Frag": 391,
+          "IDSW": 127
+        },
+        "gs": {
+          "HOTA": 0.2291,
+          "DetA": 0.1911,
+          "AssA": 0.2788,
+          "LocA": 0.7766,
+          "IDF1": 0.2743,
+          "Frag": 173,
+          "IDSW": 84
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.4525,
+          "DetA": 0.5156,
+          "AssA": 0.3981,
+          "LocA": 0.8034,
+          "IDF1": 0.5885,
+          "Frag": 389,
+          "IDSW": 119
+        },
+        "pitch": {
+          "HOTA": 0.2991,
+          "DetA": 0.3637,
+          "AssA": 0.2481,
+          "LocA": 0.7906,
+          "IDF1": 0.3879,
+          "Frag": 401,
+          "IDSW": 154
+        },
+        "gs": {
+          "HOTA": 0.235,
+          "DetA": 0.1911,
+          "AssA": 0.2929,
+          "LocA": 0.7766,
+          "IDF1": 0.2854,
+          "Frag": 173,
+          "IDSW": 82
+        }
+      }
+    },
+    {
+      "seq": "SNGS-052",
+      "worker": 5,
+      "sec": 795.7,
+      "merges": 25,
+      "A_unique_tracks": 51,
+      "B_unique_tracks": 26,
+      "A": {
+        "img": {
+          "HOTA": 0.4396,
+          "DetA": 0.5598,
+          "AssA": 0.3456,
+          "LocA": 0.8333,
+          "IDF1": 0.5313,
+          "Frag": 349,
+          "IDSW": 98
+        },
+        "gs": {
+          "HOTA": 0.325,
+          "DetA": 0.3783,
+          "AssA": 0.2794,
+          "LocA": 0.8525,
+          "IDF1": 0.3753,
+          "Frag": 299,
+          "IDSW": 73
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.4836,
+          "DetA": 0.5598,
+          "AssA": 0.4178,
+          "LocA": 0.8333,
+          "IDF1": 0.6205,
+          "Frag": 336,
+          "IDSW": 78
+        },
+        "pitch": {
+          "HOTA": 0.3708,
+          "DetA": 0.4657,
+          "AssA": 0.2956,
+          "LocA": 0.8564,
+          "IDF1": 0.4574,
+          "Frag": 390,
+          "IDSW": 157
+        },
+        "gs": {
+          "HOTA": 0.3608,
+          "DetA": 0.3783,
+          "AssA": 0.3442,
+          "LocA": 0.8525,
+          "IDF1": 0.4407,
+          "Frag": 295,
+          "IDSW": 61
+        }
+      }
+    },
+    {
+      "seq": "SNGS-053",
+      "worker": 2,
+      "sec": 812.9,
+      "merges": 24,
+      "A_unique_tracks": 46,
+      "B_unique_tracks": 22,
+      "A": {
+        "img": {
+          "HOTA": 0.5319,
+          "DetA": 0.5878,
+          "AssA": 0.4814,
+          "LocA": 0.8635,
+          "IDF1": 0.6348,
+          "Frag": 237,
+          "IDSW": 103
+        },
+        "gs": {
+          "HOTA": 0.4358,
+          "DetA": 0.4352,
+          "AssA": 0.4365,
+          "LocA": 0.8632,
+          "IDF1": 0.5219,
+          "Frag": 220,
+          "IDSW": 95
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.5716,
+          "DetA": 0.5878,
+          "AssA": 0.5557,
+          "LocA": 0.8635,
+          "IDF1": 0.7177,
+          "Frag": 212,
+          "IDSW": 63
+        },
+        "pitch": {
+          "HOTA": 0.5178,
+          "DetA": 0.5431,
+          "AssA": 0.4938,
+          "LocA": 0.8628,
+          "IDF1": 0.6697,
+          "Frag": 268,
+          "IDSW": 104
+        },
+        "gs": {
+          "HOTA": 0.476,
+          "DetA": 0.4352,
+          "AssA": 0.5208,
+          "LocA": 0.8632,
+          "IDF1": 0.5985,
+          "Frag": 195,
+          "IDSW": 56
+        }
+      }
+    },
+    {
+      "seq": "SNGS-054",
+      "worker": 4,
+      "sec": 789.2,
+      "merges": 44,
+      "A_unique_tracks": 70,
+      "B_unique_tracks": 26,
+      "A": {
+        "img": {
+          "HOTA": 0.4432,
+          "DetA": 0.5694,
+          "AssA": 0.3451,
+          "LocA": 0.8453,
+          "IDF1": 0.5509,
+          "Frag": 277,
+          "IDSW": 123
+        },
+        "gs": {
+          "HOTA": 0.1665,
+          "DetA": 0.1042,
+          "AssA": 0.2788,
+          "LocA": 0.7383,
+          "IDF1": 0.1348,
+          "Frag": 99,
+          "IDSW": 47
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.4824,
+          "DetA": 0.5694,
+          "AssA": 0.4088,
+          "LocA": 0.8453,
+          "IDF1": 0.6281,
+          "Frag": 259,
+          "IDSW": 100
+        },
+        "pitch": {
+          "HOTA": 0.382,
+          "DetA": 0.4634,
+          "AssA": 0.3149,
+          "LocA": 0.8153,
+          "IDF1": 0.5296,
+          "Frag": 321,
+          "IDSW": 133
+        },
+        "gs": {
+          "HOTA": 0.1672,
+          "DetA": 0.1042,
+          "AssA": 0.2803,
+          "LocA": 0.7383,
+          "IDF1": 0.1361,
+          "Frag": 99,
+          "IDSW": 42
+        }
+      }
+    },
+    {
+      "seq": "SNGS-055",
+      "worker": 1,
+      "sec": 737.7,
+      "merges": 66,
+      "A_unique_tracks": 92,
+      "B_unique_tracks": 26,
+      "A": {
+        "img": {
+          "HOTA": 0.3811,
+          "DetA": 0.6053,
+          "AssA": 0.2402,
+          "LocA": 0.8403,
+          "IDF1": 0.3962,
+          "Frag": 401,
+          "IDSW": 189
+        },
+        "gs": {
+          "HOTA": 0.2578,
+          "DetA": 0.332,
+          "AssA": 0.2019,
+          "LocA": 0.8133,
+          "IDF1": 0.2707,
+          "Frag": 284,
+          "IDSW": 106
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.4746,
+          "DetA": 0.6053,
+          "AssA": 0.3721,
+          "LocA": 0.8403,
+          "IDF1": 0.5799,
+          "Frag": 380,
+          "IDSW": 154
+        },
+        "pitch": {
+          "HOTA": 0.3027,
+          "DetA": 0.3752,
+          "AssA": 0.2457,
+          "LocA": 0.8145,
+          "IDF1": 0.3808,
+          "Frag": 380,
+          "IDSW": 180
+        },
+        "gs": {
+          "HOTA": 0.2992,
+          "DetA": 0.332,
+          "AssA": 0.2708,
+          "LocA": 0.8133,
+          "IDF1": 0.3747,
+          "Frag": 282,
+          "IDSW": 77
+        }
+      }
+    },
+    {
+      "seq": "SNGS-056",
+      "worker": 3,
+      "sec": 802.8,
+      "merges": 10,
+      "A_unique_tracks": 29,
+      "B_unique_tracks": 19,
+      "A": {
+        "img": {
+          "HOTA": 0.6499,
+          "DetA": 0.7135,
+          "AssA": 0.5926,
+          "LocA": 0.9004,
+          "IDF1": 0.7139,
+          "Frag": 80,
+          "IDSW": 51
+        },
+        "gs": {
+          "HOTA": 0.4649,
+          "DetA": 0.365,
+          "AssA": 0.5952,
+          "LocA": 0.8631,
+          "IDF1": 0.5009,
+          "Frag": 74,
+          "IDSW": 52
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6728,
+          "DetA": 0.7135,
+          "AssA": 0.6348,
+          "LocA": 0.9004,
+          "IDF1": 0.7587,
+          "Frag": 77,
+          "IDSW": 47
+        },
+        "pitch": {
+          "HOTA": 0.6319,
+          "DetA": 0.6784,
+          "AssA": 0.5889,
+          "LocA": 0.8921,
+          "IDF1": 0.7363,
+          "Frag": 129,
+          "IDSW": 92
+        },
+        "gs": {
+          "HOTA": 0.4832,
+          "DetA": 0.365,
+          "AssA": 0.642,
+          "LocA": 0.8631,
+          "IDF1": 0.5323,
+          "Frag": 71,
+          "IDSW": 47
+        }
+      }
+    },
+    {
+      "seq": "SNGS-057",
+      "worker": 0,
+      "sec": 774.4,
+      "merges": 56,
+      "A_unique_tracks": 85,
+      "B_unique_tracks": 29,
+      "A": {
+        "img": {
+          "HOTA": 0.3468,
+          "DetA": 0.4876,
+          "AssA": 0.2486,
+          "LocA": 0.8531,
+          "IDF1": 0.3594,
+          "Frag": 625,
+          "IDSW": 267
+        },
+        "gs": {
+          "HOTA": 0.2808,
+          "DetA": 0.3655,
+          "AssA": 0.2159,
+          "LocA": 0.8479,
+          "IDF1": 0.2895,
+          "Frag": 564,
+          "IDSW": 294
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.3702,
+          "DetA": 0.4876,
+          "AssA": 0.2827,
+          "LocA": 0.8531,
+          "IDF1": 0.4158,
+          "Frag": 619,
+          "IDSW": 247
+        },
+        "pitch": {
+          "HOTA": 0.3096,
+          "DetA": 0.4423,
+          "AssA": 0.2167,
+          "LocA": 0.8558,
+          "IDF1": 0.3523,
+          "Frag": 769,
+          "IDSW": 440
+        },
+        "gs": {
+          "HOTA": 0.3005,
+          "DetA": 0.3655,
+          "AssA": 0.2472,
+          "LocA": 0.8479,
+          "IDF1": 0.339,
+          "Frag": 561,
+          "IDSW": 274
+        }
+      }
+    },
+    {
+      "seq": "SNGS-058",
+      "worker": 5,
+      "sec": 804.4,
+      "merges": 61,
+      "A_unique_tracks": 85,
+      "B_unique_tracks": 24,
+      "A": {
+        "img": {
+          "HOTA": 0.3137,
+          "DetA": 0.4783,
+          "AssA": 0.2061,
+          "LocA": 0.8274,
+          "IDF1": 0.336,
+          "Frag": 265,
+          "IDSW": 127
+        },
+        "gs": {
+          "HOTA": 0.1147,
+          "DetA": 0.0931,
+          "AssA": 0.1475,
+          "LocA": 0.7589,
+          "IDF1": 0.0972,
+          "Frag": 106,
+          "IDSW": 59
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.38,
+          "DetA": 0.4783,
+          "AssA": 0.3023,
+          "LocA": 0.8274,
+          "IDF1": 0.4996,
+          "Frag": 241,
+          "IDSW": 83
+        },
+        "pitch": {
+          "HOTA": 0.3168,
+          "DetA": 0.4069,
+          "AssA": 0.2472,
+          "LocA": 0.8428,
+          "IDF1": 0.3962,
+          "Frag": 278,
+          "IDSW": 124
+        },
+        "gs": {
+          "HOTA": 0.1139,
+          "DetA": 0.0931,
+          "AssA": 0.1451,
+          "LocA": 0.7589,
+          "IDF1": 0.0982,
+          "Frag": 102,
+          "IDSW": 53
+        }
+      }
+    },
+    {
+      "seq": "SNGS-059",
+      "worker": 2,
+      "sec": 765.1,
+      "merges": 28,
+      "A_unique_tracks": 49,
+      "B_unique_tracks": 21,
+      "A": {
+        "img": {
+          "HOTA": 0.4487,
+          "DetA": 0.493,
+          "AssA": 0.4086,
+          "LocA": 0.8577,
+          "IDF1": 0.5023,
+          "Frag": 176,
+          "IDSW": 102
+        },
+        "gs": {
+          "HOTA": 0.2887,
+          "DetA": 0.2907,
+          "AssA": 0.2875,
+          "LocA": 0.7842,
+          "IDF1": 0.352,
+          "Frag": 159,
+          "IDSW": 66
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.4763,
+          "DetA": 0.493,
+          "AssA": 0.4604,
+          "LocA": 0.8577,
+          "IDF1": 0.5959,
+          "Frag": 145,
+          "IDSW": 61
+        },
+        "pitch": {
+          "HOTA": 0.3292,
+          "DetA": 0.3747,
+          "AssA": 0.2895,
+          "LocA": 0.7966,
+          "IDF1": 0.4345,
+          "Frag": 188,
+          "IDSW": 72
+        },
+        "gs": {
+          "HOTA": 0.3087,
+          "DetA": 0.2907,
+          "AssA": 0.3282,
+          "LocA": 0.7842,
+          "IDF1": 0.4044,
+          "Frag": 134,
+          "IDSW": 29
+        }
+      }
+    },
+    {
+      "seq": "SNGS-078",
+      "worker": 4,
+      "sec": 761.3,
+      "merges": 35,
+      "A_unique_tracks": 61,
+      "B_unique_tracks": 26,
+      "A": {
+        "img": {
+          "HOTA": 0.5372,
+          "DetA": 0.711,
+          "AssA": 0.4068,
+          "LocA": 0.8408,
+          "IDF1": 0.6059,
+          "Frag": 198,
+          "IDSW": 63
+        },
+        "gs": {
+          "HOTA": 0.4418,
+          "DetA": 0.5161,
+          "AssA": 0.3798,
+          "LocA": 0.8401,
+          "IDF1": 0.5066,
+          "Frag": 158,
+          "IDSW": 47
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.5881,
+          "DetA": 0.711,
+          "AssA": 0.4869,
+          "LocA": 0.8408,
+          "IDF1": 0.7073,
+          "Frag": 195,
+          "IDSW": 50
+        },
+        "pitch": {
+          "HOTA": 0.4815,
+          "DetA": 0.5761,
+          "AssA": 0.4042,
+          "LocA": 0.8405,
+          "IDF1": 0.5778,
+          "Frag": 206,
+          "IDSW": 89
+        },
+        "gs": {
+          "HOTA": 0.4753,
+          "DetA": 0.5161,
+          "AssA": 0.4389,
+          "LocA": 0.8401,
+          "IDF1": 0.5549,
+          "Frag": 156,
+          "IDSW": 33
+        }
+      }
+    },
+    {
+      "seq": "SNGS-079",
+      "worker": 1,
+      "sec": 723.9,
+      "merges": 32,
+      "A_unique_tracks": 65,
+      "B_unique_tracks": 33,
+      "A": {
+        "img": {
+          "HOTA": 0.4579,
+          "DetA": 0.6326,
+          "AssA": 0.3329,
+          "LocA": 0.8236,
+          "IDF1": 0.5269,
+          "Frag": 395,
+          "IDSW": 211
+        },
+        "gs": {
+          "HOTA": 0.4303,
+          "DetA": 0.5669,
+          "AssA": 0.3271,
+          "LocA": 0.8577,
+          "IDF1": 0.4741,
+          "Frag": 389,
+          "IDSW": 233
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.4994,
+          "DetA": 0.6326,
+          "AssA": 0.3958,
+          "LocA": 0.8236,
+          "IDF1": 0.6437,
+          "Frag": 379,
+          "IDSW": 190
+        },
+        "pitch": {
+          "HOTA": 0.4585,
+          "DetA": 0.6163,
+          "AssA": 0.3415,
+          "LocA": 0.8593,
+          "IDF1": 0.5585,
+          "Frag": 549,
+          "IDSW": 374
+        },
+        "gs": {
+          "HOTA": 0.4637,
+          "DetA": 0.5669,
+          "AssA": 0.3795,
+          "LocA": 0.8577,
+          "IDF1": 0.5715,
+          "Frag": 377,
+          "IDSW": 212
+        }
+      }
+    },
+    {
+      "seq": "SNGS-080",
+      "worker": 3,
+      "sec": 769.3,
+      "merges": 29,
+      "A_unique_tracks": 53,
+      "B_unique_tracks": 24,
+      "A": {
+        "img": {
+          "HOTA": 0.5828,
+          "DetA": 0.7156,
+          "AssA": 0.475,
+          "LocA": 0.8574,
+          "IDF1": 0.6614,
+          "Frag": 184,
+          "IDSW": 86
+        },
+        "gs": {
+          "HOTA": 0.4861,
+          "DetA": 0.504,
+          "AssA": 0.4689,
+          "LocA": 0.9054,
+          "IDF1": 0.5748,
+          "Frag": 101,
+          "IDSW": 27
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6281,
+          "DetA": 0.7156,
+          "AssA": 0.5514,
+          "LocA": 0.8574,
+          "IDF1": 0.7878,
+          "Frag": 180,
+          "IDSW": 75
+        },
+        "pitch": {
+          "HOTA": 0.5078,
+          "DetA": 0.514,
+          "AssA": 0.5018,
+          "LocA": 0.9064,
+          "IDF1": 0.6703,
+          "Frag": 126,
+          "IDSW": 53
+        },
+        "gs": {
+          "HOTA": 0.5127,
+          "DetA": 0.504,
+          "AssA": 0.5216,
+          "LocA": 0.9054,
+          "IDF1": 0.6759,
+          "Frag": 99,
+          "IDSW": 14
+        }
+      }
+    },
+    {
+      "seq": "SNGS-081",
+      "worker": 0,
+      "sec": 783.5,
+      "merges": 36,
+      "A_unique_tracks": 63,
+      "B_unique_tracks": 27,
+      "A": {
+        "img": {
+          "HOTA": 0.5254,
+          "DetA": 0.697,
+          "AssA": 0.3965,
+          "LocA": 0.8475,
+          "IDF1": 0.5634,
+          "Frag": 195,
+          "IDSW": 90
+        },
+        "gs": {
+          "HOTA": 0.494,
+          "DetA": 0.6192,
+          "AssA": 0.3945,
+          "LocA": 0.8874,
+          "IDF1": 0.5117,
+          "Frag": 157,
+          "IDSW": 63
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6213,
+          "DetA": 0.697,
+          "AssA": 0.5539,
+          "LocA": 0.8475,
+          "IDF1": 0.7697,
+          "Frag": 190,
+          "IDSW": 71
+        },
+        "pitch": {
+          "HOTA": 0.6006,
+          "DetA": 0.665,
+          "AssA": 0.5428,
+          "LocA": 0.887,
+          "IDF1": 0.7056,
+          "Frag": 205,
+          "IDSW": 96
+        },
+        "gs": {
+          "HOTA": 0.596,
+          "DetA": 0.6192,
+          "AssA": 0.5739,
+          "LocA": 0.8874,
+          "IDF1": 0.7051,
+          "Frag": 153,
+          "IDSW": 42
+        }
+      }
+    },
+    {
+      "seq": "SNGS-082",
+      "worker": 5,
+      "sec": 816.3,
+      "merges": 23,
+      "A_unique_tracks": 51,
+      "B_unique_tracks": 28,
+      "A": {
+        "img": {
+          "HOTA": 0.56,
+          "DetA": 0.7097,
+          "AssA": 0.4422,
+          "LocA": 0.8232,
+          "IDF1": 0.6572,
+          "Frag": 253,
+          "IDSW": 92
+        },
+        "gs": {
+          "HOTA": 0.5276,
+          "DetA": 0.6595,
+          "AssA": 0.4228,
+          "LocA": 0.8561,
+          "IDF1": 0.5868,
+          "Frag": 230,
+          "IDSW": 77
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6086,
+          "DetA": 0.7097,
+          "AssA": 0.522,
+          "LocA": 0.8232,
+          "IDF1": 0.7558,
+          "Frag": 246,
+          "IDSW": 77
+        },
+        "pitch": {
+          "HOTA": 0.5691,
+          "DetA": 0.6724,
+          "AssA": 0.4832,
+          "LocA": 0.8583,
+          "IDF1": 0.6779,
+          "Frag": 262,
+          "IDSW": 113
+        },
+        "gs": {
+          "HOTA": 0.5817,
+          "DetA": 0.6595,
+          "AssA": 0.5141,
+          "LocA": 0.8561,
+          "IDF1": 0.6862,
+          "Frag": 223,
+          "IDSW": 62
+        }
+      }
+    },
+    {
+      "seq": "SNGS-083",
+      "worker": 2,
+      "sec": 791.2,
+      "merges": 25,
+      "A_unique_tracks": 51,
+      "B_unique_tracks": 26,
+      "A": {
+        "img": {
+          "HOTA": 0.569,
+          "DetA": 0.6944,
+          "AssA": 0.467,
+          "LocA": 0.825,
+          "IDF1": 0.6791,
+          "Frag": 182,
+          "IDSW": 76
+        },
+        "gs": {
+          "HOTA": 0.4915,
+          "DetA": 0.5598,
+          "AssA": 0.4332,
+          "LocA": 0.8259,
+          "IDF1": 0.57,
+          "Frag": 221,
+          "IDSW": 67
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6233,
+          "DetA": 0.6944,
+          "AssA": 0.5598,
+          "LocA": 0.825,
+          "IDF1": 0.7911,
+          "Frag": 176,
+          "IDSW": 60
+        },
+        "pitch": {
+          "HOTA": 0.5173,
+          "DetA": 0.5775,
+          "AssA": 0.4641,
+          "LocA": 0.8304,
+          "IDF1": 0.6324,
+          "Frag": 268,
+          "IDSW": 115
+        },
+        "gs": {
+          "HOTA": 0.5256,
+          "DetA": 0.5598,
+          "AssA": 0.494,
+          "LocA": 0.8259,
+          "IDF1": 0.6386,
+          "Frag": 215,
+          "IDSW": 49
+        }
+      }
+    },
+    {
+      "seq": "SNGS-084",
+      "worker": 4,
+      "sec": 809.5,
+      "merges": 44,
+      "A_unique_tracks": 75,
+      "B_unique_tracks": 31,
+      "A": {
+        "img": {
+          "HOTA": 0.5163,
+          "DetA": 0.6742,
+          "AssA": 0.3959,
+          "LocA": 0.848,
+          "IDF1": 0.5851,
+          "Frag": 312,
+          "IDSW": 125
+        },
+        "gs": {
+          "HOTA": 0.3591,
+          "DetA": 0.3994,
+          "AssA": 0.3249,
+          "LocA": 0.7967,
+          "IDF1": 0.4335,
+          "Frag": 249,
+          "IDSW": 67
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6016,
+          "DetA": 0.6742,
+          "AssA": 0.5374,
+          "LocA": 0.848,
+          "IDF1": 0.7493,
+          "Frag": 304,
+          "IDSW": 98
+        },
+        "pitch": {
+          "HOTA": 0.391,
+          "DetA": 0.4398,
+          "AssA": 0.3487,
+          "LocA": 0.8034,
+          "IDF1": 0.5139,
+          "Frag": 350,
+          "IDSW": 155
+        },
+        "gs": {
+          "HOTA": 0.4032,
+          "DetA": 0.3994,
+          "AssA": 0.4079,
+          "LocA": 0.7967,
+          "IDF1": 0.5233,
+          "Frag": 245,
+          "IDSW": 42
+        }
+      }
+    },
+    {
+      "seq": "SNGS-085",
+      "worker": 1,
+      "sec": 718.6,
+      "merges": 41,
+      "A_unique_tracks": 67,
+      "B_unique_tracks": 26,
+      "A": {
+        "img": {
+          "HOTA": 0.5761,
+          "DetA": 0.7699,
+          "AssA": 0.4315,
+          "LocA": 0.8793,
+          "IDF1": 0.6166,
+          "Frag": 160,
+          "IDSW": 68
+        },
+        "gs": {
+          "HOTA": 0.3628,
+          "DetA": 0.4793,
+          "AssA": 0.2755,
+          "LocA": 0.8234,
+          "IDF1": 0.3938,
+          "Frag": 227,
+          "IDSW": 68
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.7328,
+          "DetA": 0.7699,
+          "AssA": 0.6978,
+          "LocA": 0.8793,
+          "IDF1": 0.8849,
+          "Frag": 141,
+          "IDSW": 39
+        },
+        "pitch": {
+          "HOTA": 0.4309,
+          "DetA": 0.5069,
+          "AssA": 0.3668,
+          "LocA": 0.8326,
+          "IDF1": 0.5669,
+          "Frag": 291,
+          "IDSW": 124
+        },
+        "gs": {
+          "HOTA": 0.4532,
+          "DetA": 0.4793,
+          "AssA": 0.4286,
+          "LocA": 0.8234,
+          "IDF1": 0.5748,
+          "Frag": 225,
+          "IDSW": 37
+        }
+      }
+    },
+    {
+      "seq": "SNGS-086",
+      "worker": 3,
+      "sec": 752.9,
+      "merges": 32,
+      "A_unique_tracks": 61,
+      "B_unique_tracks": 29,
+      "A": {
+        "img": {
+          "HOTA": 0.5427,
+          "DetA": 0.703,
+          "AssA": 0.4196,
+          "LocA": 0.864,
+          "IDF1": 0.6354,
+          "Frag": 348,
+          "IDSW": 167
+        },
+        "gs": {
+          "HOTA": 0.4032,
+          "DetA": 0.5267,
+          "AssA": 0.3089,
+          "LocA": 0.8013,
+          "IDF1": 0.5164,
+          "Frag": 454,
+          "IDSW": 214
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.5635,
+          "DetA": 0.703,
+          "AssA": 0.4522,
+          "LocA": 0.864,
+          "IDF1": 0.6756,
+          "Frag": 337,
+          "IDSW": 151
+        },
+        "pitch": {
+          "HOTA": 0.3939,
+          "DetA": 0.5397,
+          "AssA": 0.2875,
+          "LocA": 0.8083,
+          "IDF1": 0.5244,
+          "Frag": 659,
+          "IDSW": 426
+        },
+        "gs": {
+          "HOTA": 0.4152,
+          "DetA": 0.5267,
+          "AssA": 0.3274,
+          "LocA": 0.8013,
+          "IDF1": 0.5433,
+          "Frag": 450,
+          "IDSW": 196
+        }
+      }
+    },
+    {
+      "seq": "SNGS-087",
+      "worker": 0,
+      "sec": 768.5,
+      "merges": 47,
+      "A_unique_tracks": 71,
+      "B_unique_tracks": 24,
+      "A": {
+        "img": {
+          "HOTA": 0.5009,
+          "DetA": 0.6977,
+          "AssA": 0.3599,
+          "LocA": 0.857,
+          "IDF1": 0.5474,
+          "Frag": 199,
+          "IDSW": 79
+        },
+        "gs": {
+          "HOTA": 0.3451,
+          "DetA": 0.4534,
+          "AssA": 0.2642,
+          "LocA": 0.7982,
+          "IDF1": 0.3781,
+          "Frag": 213,
+          "IDSW": 68
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.5853,
+          "DetA": 0.6977,
+          "AssA": 0.4913,
+          "LocA": 0.857,
+          "IDF1": 0.7201,
+          "Frag": 186,
+          "IDSW": 55
+        },
+        "pitch": {
+          "HOTA": 0.3612,
+          "DetA": 0.4713,
+          "AssA": 0.2773,
+          "LocA": 0.8058,
+          "IDF1": 0.4649,
+          "Frag": 273,
+          "IDSW": 120
+        },
+        "gs": {
+          "HOTA": 0.3861,
+          "DetA": 0.4534,
+          "AssA": 0.329,
+          "LocA": 0.7982,
+          "IDF1": 0.4728,
+          "Frag": 211,
+          "IDSW": 45
+        }
+      }
+    },
+    {
+      "seq": "SNGS-088",
+      "worker": 2,
+      "sec": 783.9,
+      "merges": 18,
+      "A_unique_tracks": 46,
+      "B_unique_tracks": 28,
+      "A": {
+        "img": {
+          "HOTA": 0.6738,
+          "DetA": 0.7508,
+          "AssA": 0.6047,
+          "LocA": 0.8442,
+          "IDF1": 0.8209,
+          "Frag": 220,
+          "IDSW": 78
+        },
+        "gs": {
+          "HOTA": 0.6018,
+          "DetA": 0.652,
+          "AssA": 0.5562,
+          "LocA": 0.8584,
+          "IDF1": 0.7025,
+          "Frag": 193,
+          "IDSW": 35
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6991,
+          "DetA": 0.7508,
+          "AssA": 0.651,
+          "LocA": 0.8442,
+          "IDF1": 0.8707,
+          "Frag": 214,
+          "IDSW": 66
+        },
+        "pitch": {
+          "HOTA": 0.6152,
+          "DetA": 0.6551,
+          "AssA": 0.5784,
+          "LocA": 0.8602,
+          "IDF1": 0.7485,
+          "Frag": 222,
+          "IDSW": 66
+        },
+        "gs": {
+          "HOTA": 0.6222,
+          "DetA": 0.652,
+          "AssA": 0.5944,
+          "LocA": 0.8584,
+          "IDF1": 0.7509,
+          "Frag": 188,
+          "IDSW": 22
+        }
+      }
+    },
+    {
+      "seq": "SNGS-089",
+      "worker": 5,
+      "sec": 774.8,
+      "merges": 54,
+      "A_unique_tracks": 88,
+      "B_unique_tracks": 34,
+      "A": {
+        "img": {
+          "HOTA": 0.4578,
+          "DetA": 0.6772,
+          "AssA": 0.3103,
+          "LocA": 0.8467,
+          "IDF1": 0.4881,
+          "Frag": 385,
+          "IDSW": 186
+        },
+        "gs": {
+          "HOTA": 0.2972,
+          "DetA": 0.4098,
+          "AssA": 0.2162,
+          "LocA": 0.7988,
+          "IDF1": 0.333,
+          "Frag": 251,
+          "IDSW": 98
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.541,
+          "DetA": 0.6772,
+          "AssA": 0.4326,
+          "LocA": 0.8467,
+          "IDF1": 0.6359,
+          "Frag": 380,
+          "IDSW": 170
+        },
+        "pitch": {
+          "HOTA": 0.3493,
+          "DetA": 0.4438,
+          "AssA": 0.2754,
+          "LocA": 0.8037,
+          "IDF1": 0.4528,
+          "Frag": 368,
+          "IDSW": 201
+        },
+        "gs": {
+          "HOTA": 0.3551,
+          "DetA": 0.4098,
+          "AssA": 0.3084,
+          "LocA": 0.7988,
+          "IDF1": 0.4611,
+          "Frag": 251,
+          "IDSW": 79
+        }
+      }
+    },
+    {
+      "seq": "SNGS-090",
+      "worker": 4,
+      "sec": 770.8,
+      "merges": 39,
+      "A_unique_tracks": 62,
+      "B_unique_tracks": 23,
+      "A": {
+        "img": {
+          "HOTA": 0.5226,
+          "DetA": 0.6868,
+          "AssA": 0.3979,
+          "LocA": 0.8329,
+          "IDF1": 0.5891,
+          "Frag": 187,
+          "IDSW": 68
+        },
+        "gs": {
+          "HOTA": 0.554,
+          "DetA": 0.7123,
+          "AssA": 0.4313,
+          "LocA": 0.8941,
+          "IDF1": 0.5838,
+          "Frag": 141,
+          "IDSW": 62
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.5948,
+          "DetA": 0.6868,
+          "AssA": 0.5153,
+          "LocA": 0.8329,
+          "IDF1": 0.7366,
+          "Frag": 176,
+          "IDSW": 46
+        },
+        "pitch": {
+          "HOTA": 0.6371,
+          "DetA": 0.7355,
+          "AssA": 0.5524,
+          "LocA": 0.8941,
+          "IDF1": 0.7265,
+          "Frag": 153,
+          "IDSW": 61
+        },
+        "gs": {
+          "HOTA": 0.634,
+          "DetA": 0.7123,
+          "AssA": 0.5649,
+          "LocA": 0.8941,
+          "IDF1": 0.7282,
+          "Frag": 136,
+          "IDSW": 40
+        }
+      }
+    },
+    {
+      "seq": "SNGS-091",
+      "worker": 1,
+      "sec": 744.3,
+      "merges": 19,
+      "A_unique_tracks": 45,
+      "B_unique_tracks": 26,
+      "A": {
+        "img": {
+          "HOTA": 0.441,
+          "DetA": 0.5075,
+          "AssA": 0.3837,
+          "LocA": 0.831,
+          "IDF1": 0.5516,
+          "Frag": 411,
+          "IDSW": 171
+        },
+        "gs": {
+          "HOTA": 0.2205,
+          "DetA": 0.2022,
+          "AssA": 0.2423,
+          "LocA": 0.787,
+          "IDF1": 0.234,
+          "Frag": 204,
+          "IDSW": 108
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.4737,
+          "DetA": 0.5075,
+          "AssA": 0.4424,
+          "LocA": 0.831,
+          "IDF1": 0.641,
+          "Frag": 408,
+          "IDSW": 160
+        },
+        "pitch": {
+          "HOTA": 0.3289,
+          "DetA": 0.3746,
+          "AssA": 0.2897,
+          "LocA": 0.8075,
+          "IDF1": 0.4779,
+          "Frag": 302,
+          "IDSW": 130
+        },
+        "gs": {
+          "HOTA": 0.2213,
+          "DetA": 0.2022,
+          "AssA": 0.2435,
+          "LocA": 0.787,
+          "IDF1": 0.2463,
+          "Frag": 203,
+          "IDSW": 104
+        }
+      }
+    },
+    {
+      "seq": "SNGS-092",
+      "worker": 3,
+      "sec": 696.5,
+      "merges": 45,
+      "A_unique_tracks": 76,
+      "B_unique_tracks": 31,
+      "A": {
+        "img": {
+          "HOTA": 0.5191,
+          "DetA": 0.7379,
+          "AssA": 0.3655,
+          "LocA": 0.8651,
+          "IDF1": 0.544,
+          "Frag": 245,
+          "IDSW": 112
+        },
+        "gs": {
+          "HOTA": 0.1493,
+          "DetA": 0.1413,
+          "AssA": 0.1641,
+          "LocA": 0.7603,
+          "IDF1": 0.1223,
+          "Frag": 147,
+          "IDSW": 68
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6257,
+          "DetA": 0.7379,
+          "AssA": 0.5308,
+          "LocA": 0.8651,
+          "IDF1": 0.7199,
+          "Frag": 227,
+          "IDSW": 79
+        },
+        "pitch": {
+          "HOTA": 0.4816,
+          "DetA": 0.5761,
+          "AssA": 0.4034,
+          "LocA": 0.8431,
+          "IDF1": 0.591,
+          "Frag": 324,
+          "IDSW": 148
+        },
+        "gs": {
+          "HOTA": 0.1504,
+          "DetA": 0.1413,
+          "AssA": 0.166,
+          "LocA": 0.7603,
+          "IDF1": 0.1249,
+          "Frag": 146,
+          "IDSW": 64
+        }
+      }
+    },
+    {
+      "seq": "SNGS-093",
+      "worker": 0,
+      "sec": 700.6,
+      "merges": 46,
+      "A_unique_tracks": 78,
+      "B_unique_tracks": 32,
+      "A": {
+        "img": {
+          "HOTA": 0.4934,
+          "DetA": 0.706,
+          "AssA": 0.3467,
+          "LocA": 0.8579,
+          "IDF1": 0.4999,
+          "Frag": 326,
+          "IDSW": 187
+        },
+        "gs": {
+          "HOTA": 0.4154,
+          "DetA": 0.5956,
+          "AssA": 0.2898,
+          "LocA": 0.842,
+          "IDF1": 0.4293,
+          "Frag": 392,
+          "IDSW": 219
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.5604,
+          "DetA": 0.706,
+          "AssA": 0.446,
+          "LocA": 0.8579,
+          "IDF1": 0.6532,
+          "Frag": 316,
+          "IDSW": 166
+        },
+        "pitch": {
+          "HOTA": 0.4545,
+          "DetA": 0.6209,
+          "AssA": 0.3327,
+          "LocA": 0.8483,
+          "IDF1": 0.5449,
+          "Frag": 530,
+          "IDSW": 353
+        },
+        "gs": {
+          "HOTA": 0.47,
+          "DetA": 0.5956,
+          "AssA": 0.371,
+          "LocA": 0.842,
+          "IDF1": 0.5641,
+          "Frag": 387,
+          "IDSW": 196
+        }
+      }
+    },
+    {
+      "seq": "SNGS-094",
+      "worker": 2,
+      "sec": 683.1,
+      "merges": 34,
+      "A_unique_tracks": 64,
+      "B_unique_tracks": 30,
+      "A": {
+        "img": {
+          "HOTA": 0.5833,
+          "DetA": 0.7556,
+          "AssA": 0.4505,
+          "LocA": 0.8721,
+          "IDF1": 0.6361,
+          "Frag": 203,
+          "IDSW": 90
+        },
+        "gs": {
+          "HOTA": 0.3977,
+          "DetA": 0.4957,
+          "AssA": 0.3201,
+          "LocA": 0.8065,
+          "IDF1": 0.4438,
+          "Frag": 227,
+          "IDSW": 85
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6441,
+          "DetA": 0.7556,
+          "AssA": 0.5492,
+          "LocA": 0.8721,
+          "IDF1": 0.7881,
+          "Frag": 199,
+          "IDSW": 70
+        },
+        "pitch": {
+          "HOTA": 0.4294,
+          "DetA": 0.5132,
+          "AssA": 0.3598,
+          "LocA": 0.8125,
+          "IDF1": 0.5421,
+          "Frag": 287,
+          "IDSW": 140
+        },
+        "gs": {
+          "HOTA": 0.4403,
+          "DetA": 0.4957,
+          "AssA": 0.3919,
+          "LocA": 0.8065,
+          "IDF1": 0.5528,
+          "Frag": 224,
+          "IDSW": 65
+        }
+      }
+    },
+    {
+      "seq": "SNGS-095",
+      "worker": 5,
+      "sec": 669.4,
+      "merges": 24,
+      "A_unique_tracks": 66,
+      "B_unique_tracks": 42,
+      "A": {
+        "img": {
+          "HOTA": 0.576,
+          "DetA": 0.7088,
+          "AssA": 0.469,
+          "LocA": 0.8604,
+          "IDF1": 0.6574,
+          "Frag": 302,
+          "IDSW": 138
+        },
+        "gs": {
+          "HOTA": 0.4217,
+          "DetA": 0.4184,
+          "AssA": 0.4342,
+          "LocA": 0.83,
+          "IDF1": 0.4246,
+          "Frag": 159,
+          "IDSW": 77
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.6412,
+          "DetA": 0.7088,
+          "AssA": 0.5806,
+          "LocA": 0.8604,
+          "IDF1": 0.7905,
+          "Frag": 295,
+          "IDSW": 120
+        },
+        "pitch": {
+          "HOTA": 0.4476,
+          "DetA": 0.4292,
+          "AssA": 0.4742,
+          "LocA": 0.8317,
+          "IDF1": 0.4998,
+          "Frag": 174,
+          "IDSW": 89
+        },
+        "gs": {
+          "HOTA": 0.4508,
+          "DetA": 0.4184,
+          "AssA": 0.493,
+          "LocA": 0.83,
+          "IDF1": 0.5019,
+          "Frag": 155,
+          "IDSW": 61
+        }
+      }
+    },
+    {
+      "seq": "SNGS-096",
+      "worker": 4,
+      "sec": 677.1,
+      "merges": 8,
+      "A_unique_tracks": 40,
+      "B_unique_tracks": 32,
+      "A": {
+        "img": {
+          "HOTA": 0.549,
+          "DetA": 0.5568,
+          "AssA": 0.5415,
+          "LocA": 0.8802,
+          "IDF1": 0.645,
+          "Frag": 306,
+          "IDSW": 106
+        },
+        "gs": {
+          "HOTA": 0.2214,
+          "DetA": 0.148,
+          "AssA": 0.3327,
+          "LocA": 0.8195,
+          "IDF1": 0.2155,
+          "Frag": 149,
+          "IDSW": 68
+        }
+      },
+      "B": {
+        "img": {
+          "HOTA": 0.5512,
+          "DetA": 0.5568,
+          "AssA": 0.5459,
+          "LocA": 0.8802,
+          "IDF1": 0.6466,
+          "Frag": 305,
+          "IDSW": 102
+        },
+        "pitch": {
+          "HOTA": 0.4771,
+          "DetA": 0.4987,
+          "AssA": 0.4567,
+          "LocA": 0.8671,
+          "IDF1": 0.5831,
+          "Frag": 269,
+          "IDSW": 145
+        },
+        "gs": {
+          "HOTA": 0.2231,
+          "DetA": 0.148,
+          "AssA": 0.3376,
+          "LocA": 0.8195,
+          "IDF1": 0.2168,
+          "Frag": 148,
+          "IDSW": 66
+        }
+      }
+    }
+  ]
+}

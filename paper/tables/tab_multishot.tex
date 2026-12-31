@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Match Clip (Split) & Shots (wide) & Wide Cal (\%) & All Cal (\%) & Ball Det (\%) & Dual Ball (\%) & IDs & Frag & Jump p95 / max (m) \\
+\midrule
+\texttt{SNGS-002} (curated) & 1 (1w) & 100.00 & 100.00 & 91.60 & 100.00 & 80 & 5.33 & 0.67 / 10.37 \\
+\texttt{Dev-Clip} (dev) & 1 (1w) & 78.93 & 78.93 & 46.53 & 98.27 & 131 & 6.55 & 6.12 / 36.05 \\
+\texttt{BAY--SCF} (held-out) & 5 (4w) & 64.16 & 65.07 & 80.93 & 100.00 & 165 & 12.69 & 3.80 / 8.05 \\
+\texttt{BAR--RMA} (held-out) & 6 (3w) & 88.65 & 62.00 & 62.27 & 100.00 & 92 & 7.67 & 0.80 / 4.27 \\
+\texttt{INT--JUV} (held-out) & 6 (3w) & 64.22 & 45.47 & 68.13 & 100.00 & 103 & 7.36 & 1.37 / 6.92 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Unified full-pipeline evaluation across all five 750-frame clips (config~(e), fixed codebase).} Reports total (and wide-tagged) shots, calibration coverage, raw detector-only vs.\ dual-branch trajectory ball coverage, track IDs, fragmentation ratio, and homography jump tails. Structurally capped roster counts are omitted because they reflect analyst-supplied lineup limits rather than learned accuracy; on \texttt{INT--JUV}, only one referee remained persistently visible during the calibrated wide tactical shots.}
+\label{tab:multishot}
+\end{table*}

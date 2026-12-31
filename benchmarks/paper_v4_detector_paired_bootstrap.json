@@ -1,0 +1,214 @@
+{
+  "n_images": 2996,
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 42,
+  "elapsed_s": 187.78,
+  "point_f1": {
+    "yolo_solo": {
+      "micro_f1": 0.89682,
+      "ball_f1": 0.71012
+    },
+    "rfdetr_solo": {
+      "micro_f1": 0.91968,
+      "ball_f1": 0.62524
+    },
+    "wbf_cap120": {
+      "micro_f1": 0.92239,
+      "ball_f1": 0.61511
+    },
+    "wbf_yolo_solo_ball": {
+      "micro_f1": 0.92847,
+      "ball_f1": 0.67059
+    },
+    "wbf_rf_gate_035": {
+      "micro_f1": 0.92868,
+      "ball_f1": 0.69225
+    },
+    "wbf_rf_gate_050": {
+      "micro_f1": 0.92923,
+      "ball_f1": 0.6959
+    }
+  },
+  "paired_differences": {
+    "wbf_rf_gate_050_minus_wbf_rf_gate_035": {
+      "micro_f1": {
+        "delta": 0.00055,
+        "ci95": [
+          0.00014,
+          0.00102
+        ],
+        "p_two_sided": 0.014,
+        "ci_excludes_zero": true
+      },
+      "ball_f1": {
+        "delta": 0.00364,
+        "ci95": [
+          -0.00438,
+          0.01191
+        ],
+        "p_two_sided": 0.383,
+        "ci_excludes_zero": false
+      }
+    },
+    "wbf_rf_gate_050_minus_wbf_yolo_solo_ball": {
+      "micro_f1": {
+        "delta": 0.00076,
+        "ci95": [
+          -7e-05,
+          0.00158
+        ],
+        "p_two_sided": 0.072,
+        "ci_excludes_zero": false
+      },
+      "ball_f1": {
+        "delta": 0.02531,
+        "ci95": [
+          0.00794,
+          0.04303
+        ],
+        "p_two_sided": 0.003,
+        "ci_excludes_zero": true
+      }
+    },
+    "wbf_rf_gate_035_minus_wbf_yolo_solo_ball": {
+      "micro_f1": {
+        "delta": 0.00021,
+        "ci95": [
+          -0.00072,
+          0.00112
+        ],
+        "p_two_sided": 0.678,
+        "ci_excludes_zero": false
+      },
+      "ball_f1": {
+        "delta": 0.02167,
+        "ci95": [
+          0.00292,
+          0.04054
+        ],
+        "p_two_sided": 0.027,
+        "ci_excludes_zero": true
+      }
+    },
+    "wbf_rf_gate_050_minus_wbf_cap120": {
+      "micro_f1": {
+        "delta": 0.00685,
+        "ci95": [
+          0.00575,
+          0.00802
+        ],
+        "p_two_sided": 0.0,
+        "ci_excludes_zero": true
+      },
+      "ball_f1": {
+        "delta": 0.08079,
+        "ci95": [
+          0.0659,
+          0.09584
+        ],
+        "p_two_sided": 0.0,
+        "ci_excludes_zero": true
+      }
+    },
+    "wbf_rf_gate_050_minus_rfdetr_solo": {
+      "micro_f1": {
+        "delta": 0.00956,
+        "ci95": [
+          0.00696,
+          0.01204
+        ],
+        "p_two_sided": 0.0,
+        "ci_excludes_zero": true
+      },
+      "ball_f1": {
+        "delta": 0.07066,
+        "ci95": [
+          0.04992,
+          0.0918
+        ],
+        "p_two_sided": 0.0,
+        "ci_excludes_zero": true
+      }
+    },
+    "wbf_rf_gate_050_minus_yolo_solo": {
+      "micro_f1": {
+        "delta": 0.03241,
+        "ci95": [
+          0.02558,
+          0.03973
+        ],
+        "p_two_sided": 0.0,
+        "ci_excludes_zero": true
+      },
+      "ball_f1": {
+        "delta": -0.01422,
+        "ci95": [
+          -0.03702,
+          0.00815
+        ],
+        "p_two_sided": 0.226,
+        "ci_excludes_zero": false
+      }
+    },
+    "yolo_solo_minus_wbf_rf_gate_050": {
+      "micro_f1": {
+        "delta": -0.03241,
+        "ci95": [
+          -0.03973,
+          -0.02558
+        ],
+        "p_two_sided": 0.0,
+        "ci_excludes_zero": true
+      },
+      "ball_f1": {
+        "delta": 0.01422,
+        "ci95": [
+          -0.00815,
+          0.03702
+        ],
+        "p_two_sided": 0.226,
+        "ci_excludes_zero": false
+      }
+    },
+    "yolo_solo_minus_rfdetr_solo": {
+      "micro_f1": {
+        "delta": -0.02286,
+        "ci95": [
+          -0.03066,
+          -0.01551
+        ],
+        "p_two_sided": 0.0,
+        "ci_excludes_zero": true
+      },
+      "ball_f1": {
+        "delta": 0.08488,
+        "ci95": [
+          0.05513,
+          0.11345
+        ],
+        "p_two_sided": 0.0,
+        "ci_excludes_zero": true
+      }
+    },
+    "rfdetr_solo_minus_yolo_solo": {
+      "micro_f1": {
+        "delta": 0.02286,
+        "ci95": [
+          0.01551,
+          0.03066
+        ],
+        "p_two_sided": 0.0,
+        "ci_excludes_zero": true
+      },
+      "ball_f1": {
+        "delta": -0.08488,
+        "ci95": [
+          -0.11345,
+          -0.05513
+        ],
+        "p_two_sided": 0.0,
+        "ci_excludes_zero": true
+      }
+    }
+  }
+}

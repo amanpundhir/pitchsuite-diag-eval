@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Configuration (5-clip macro mean, 750\,f each) & Cal P1 & Cal P2 & Wide Cal & All Cal & Ball Det & IDs & Frag & $<\!25$f & Jump p95 / max (m) \\
+\midrule
+(a) \texttt{YOLO26} + \texttt{PnLCalib} + Deep-EIoU & 55.44 & 55.44 & 55.44 & 55.44 & 67.44 & 70.6 & 4.70 & 26.01 & 2.81 / 13.24 \\
+(b) + WBF + RF gate $\ge 0.50$ (120\,px) & 55.44 & 55.44 & 55.44 & 55.44 & 69.89 & 83.0 & 5.38 & 35.22 & 2.81 / 13.24 \\
+(c) + Shot-cut isolation & 62.45 & 61.81 & 61.81 & 54.80 & 69.89 & 86.0 & 5.59 & 33.52 & 1.93 / 8.95 \\
+(d) + Dual-bound LK ($\theta_{\mathrm{raw}}{=}8$\,m) + RTS & 62.45 & 79.19 & 79.19 & 70.29 & 69.89 & 86.0 & 5.59 & 33.52 & 2.55 / 13.13 \\
+(e) + Shadow-Lab split \& stitch & 62.45 & 79.19 & 79.19 & 70.29 & 69.89 & 114.2 & 7.92 & 19.81 & 2.55 / 13.13 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Controlled one-variable-at-a-time ablation on the fixed codebase (5-clip macro mean).} Percentages in \%. Each row enables one module over the row above using \texttt{yolo\_primary\_rf\_gate} (conf$\ge$0.50, 120\,px guard). \emph{Ball Det} is a raw coverage proxy without FP rate (contrasted with dual-branch trajectory coverage 99.65--99.95\% across all rows). In row~(e), purity splitting expands IDs from \AblEPreSplit{} to \AblEPostSplit{} before shadow-Lab stitching merges 48.7\% back to \AblEIDs{}: this lowers $<\!25$\,f fragments (13.71\,pts) but \emph{raises} raw IDs and Frag Ratio---which correlate negatively with GS-HOTA (Table~\ref{tab:soccernet_gsr}b)---unless paired with global tracklet gluing (Table~\ref{tab:sngsr_comparison}B).}
+\label{tab:controlled_ablation}
+\end{table*}

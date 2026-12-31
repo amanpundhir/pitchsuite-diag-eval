@@ -1,0 +1,724 @@
+{
+  "source_json": "benchmarks/paper_v4_detector_full.json",
+  "dataset": "data/processed/yolo_detect/val (FULL, zero subsampling)",
+  "total_val_images": 2996,
+  "n_evaluated_images": 2996,
+  "iou_threshold": 0.5,
+  "bootstrap_resamples": 1000,
+  "gt_counts_full_val": {
+    "player": 12334,
+    "referee": 1123,
+    "ball": 737
+  },
+  "gt_ball_size_audit_1080p_equiv": {
+    "total_gt_balls": 737,
+    "balls_40_to_120px": 176,
+    "balls_gt_120px": 95,
+    "pct_clipped_by_old_40px_cap": 36.77
+  },
+  "best_ball_policy": "wbf_rf_gate_050",
+  "policies": {
+    "wbf_old_cap40": {
+      "description": "WBF (all classes, OLD buggy 40px ball cap, no aspect gate)",
+      "micro_precision": 0.907,
+      "micro_recall": 0.931,
+      "micro_f1": 0.9189,
+      "micro_f1_ci95": [
+        0.9136,
+        0.9236
+      ],
+      "ball": {
+        "gt": 737,
+        "tp": 392,
+        "fp": 346,
+        "fn": 345,
+        "precision": 0.5312,
+        "precision_ci95": [
+          0.4954,
+          0.5706
+        ],
+        "recall": 0.5319,
+        "recall_ci95": [
+          0.496,
+          0.5672
+        ],
+        "f1": 0.5315,
+        "f1_ci95": [
+          0.4997,
+          0.5621
+        ]
+      },
+      "per_class": {
+        "player": {
+          "gt": 12334,
+          "tp": 11811,
+          "fp": 841,
+          "fn": 523,
+          "precision": 0.9335,
+          "precision_ci95": [
+            0.9265,
+            0.9396
+          ],
+          "recall": 0.9576,
+          "recall_ci95": [
+            0.9531,
+            0.9617
+          ],
+          "f1": 0.9454,
+          "f1_ci95": [
+            0.9406,
+            0.9497
+          ]
+        },
+        "goalkeeper": {
+          "gt": 0,
+          "tp": 0,
+          "fp": 45,
+          "fn": 0,
+          "precision": 0.0,
+          "precision_ci95": [
+            0.0,
+            0.0
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.0
+          ],
+          "f1": 0.0,
+          "f1_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "referee": {
+          "gt": 1123,
+          "tp": 1012,
+          "fp": 123,
+          "fn": 111,
+          "precision": 0.8916,
+          "precision_ci95": [
+            0.8743,
+            0.9088
+          ],
+          "recall": 0.9012,
+          "recall_ci95": [
+            0.881,
+            0.9201
+          ],
+          "f1": 0.8964,
+          "f1_ci95": [
+            0.881,
+            0.9103
+          ]
+        },
+        "ball": {
+          "gt": 737,
+          "tp": 392,
+          "fp": 346,
+          "fn": 345,
+          "precision": 0.5312,
+          "precision_ci95": [
+            0.4954,
+            0.5706
+          ],
+          "recall": 0.5319,
+          "recall_ci95": [
+            0.496,
+            0.5672
+          ],
+          "f1": 0.5315,
+          "f1_ci95": [
+            0.4997,
+            0.5621
+          ]
+        }
+      }
+    },
+    "wbf_cap120": {
+      "description": "WBF (all classes, FIXED 120px ball cap + 0.4-2.5 aspect gate)",
+      "micro_precision": 0.9028,
+      "micro_recall": 0.9398,
+      "micro_f1": 0.921,
+      "micro_f1_ci95": [
+        0.9158,
+        0.9256
+      ],
+      "ball": {
+        "gt": 737,
+        "tp": 517,
+        "fp": 427,
+        "fn": 220,
+        "precision": 0.5477,
+        "precision_ci95": [
+          0.5129,
+          0.5836
+        ],
+        "recall": 0.7015,
+        "recall_ci95": [
+          0.6649,
+          0.733
+        ],
+        "f1": 0.6151,
+        "f1_ci95": [
+          0.5842,
+          0.6441
+        ]
+      },
+      "per_class": {
+        "player": {
+          "gt": 12334,
+          "tp": 11811,
+          "fp": 841,
+          "fn": 523,
+          "precision": 0.9335,
+          "precision_ci95": [
+            0.9265,
+            0.9396
+          ],
+          "recall": 0.9576,
+          "recall_ci95": [
+            0.9531,
+            0.9617
+          ],
+          "f1": 0.9454,
+          "f1_ci95": [
+            0.9406,
+            0.9497
+          ]
+        },
+        "goalkeeper": {
+          "gt": 0,
+          "tp": 0,
+          "fp": 45,
+          "fn": 0,
+          "precision": 0.0,
+          "precision_ci95": [
+            0.0,
+            0.0
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.0
+          ],
+          "f1": 0.0,
+          "f1_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "referee": {
+          "gt": 1123,
+          "tp": 1012,
+          "fp": 123,
+          "fn": 111,
+          "precision": 0.8916,
+          "precision_ci95": [
+            0.8743,
+            0.9088
+          ],
+          "recall": 0.9012,
+          "recall_ci95": [
+            0.881,
+            0.9201
+          ],
+          "f1": 0.8964,
+          "f1_ci95": [
+            0.881,
+            0.9103
+          ]
+        },
+        "ball": {
+          "gt": 737,
+          "tp": 517,
+          "fp": 427,
+          "fn": 220,
+          "precision": 0.5477,
+          "precision_ci95": [
+            0.5129,
+            0.5836
+          ],
+          "recall": 0.7015,
+          "recall_ci95": [
+            0.6649,
+            0.733
+          ],
+          "f1": 0.6151,
+          "f1_ci95": [
+            0.5842,
+            0.6441
+          ]
+        }
+      }
+    },
+    "wbf_yolo_solo_ball": {
+      "description": "WBF (person/GK/ref) + YOLO26 solo ball (fixed 120px cap)",
+      "micro_precision": 0.9186,
+      "micro_recall": 0.9355,
+      "micro_f1": 0.927,
+      "micro_f1_ci95": [
+        0.9217,
+        0.9317
+      ],
+      "ball": {
+        "gt": 737,
+        "tp": 456,
+        "fp": 167,
+        "fn": 281,
+        "precision": 0.7319,
+        "precision_ci95": [
+          0.696,
+          0.7676
+        ],
+        "recall": 0.6187,
+        "recall_ci95": [
+          0.5804,
+          0.6518
+        ],
+        "f1": 0.6706,
+        "f1_ci95": [
+          0.6389,
+          0.6981
+        ]
+      },
+      "per_class": {
+        "player": {
+          "gt": 12334,
+          "tp": 11811,
+          "fp": 841,
+          "fn": 523,
+          "precision": 0.9335,
+          "precision_ci95": [
+            0.9265,
+            0.9396
+          ],
+          "recall": 0.9576,
+          "recall_ci95": [
+            0.9531,
+            0.9617
+          ],
+          "f1": 0.9454,
+          "f1_ci95": [
+            0.9406,
+            0.9497
+          ]
+        },
+        "goalkeeper": {
+          "gt": 0,
+          "tp": 0,
+          "fp": 45,
+          "fn": 0,
+          "precision": 0.0,
+          "precision_ci95": [
+            0.0,
+            0.0
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.0
+          ],
+          "f1": 0.0,
+          "f1_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "referee": {
+          "gt": 1123,
+          "tp": 1012,
+          "fp": 123,
+          "fn": 111,
+          "precision": 0.8916,
+          "precision_ci95": [
+            0.8743,
+            0.9088
+          ],
+          "recall": 0.9012,
+          "recall_ci95": [
+            0.881,
+            0.9201
+          ],
+          "f1": 0.8964,
+          "f1_ci95": [
+            0.881,
+            0.9103
+          ]
+        },
+        "ball": {
+          "gt": 737,
+          "tp": 456,
+          "fp": 167,
+          "fn": 281,
+          "precision": 0.7319,
+          "precision_ci95": [
+            0.696,
+            0.7676
+          ],
+          "recall": 0.6187,
+          "recall_ci95": [
+            0.5804,
+            0.6518
+          ],
+          "f1": 0.6706,
+          "f1_ci95": [
+            0.6389,
+            0.6981
+          ]
+        }
+      }
+    },
+    "wbf_rf_gate_035": {
+      "description": "WBF (person/GK/ref) + YOLO-primary / RF-DETR solo gate >= 0.35 (fixed 120px cap)",
+      "micro_precision": 0.9158,
+      "micro_recall": 0.939,
+      "micro_f1": 0.9272,
+      "micro_f1_ci95": [
+        0.9222,
+        0.9319
+      ],
+      "ball": {
+        "gt": 737,
+        "tp": 505,
+        "fp": 217,
+        "fn": 232,
+        "precision": 0.6994,
+        "precision_ci95": [
+          0.6653,
+          0.7326
+        ],
+        "recall": 0.6852,
+        "recall_ci95": [
+          0.6494,
+          0.716
+        ],
+        "f1": 0.6923,
+        "f1_ci95": [
+          0.6617,
+          0.7192
+        ]
+      },
+      "per_class": {
+        "player": {
+          "gt": 12334,
+          "tp": 11811,
+          "fp": 841,
+          "fn": 523,
+          "precision": 0.9335,
+          "precision_ci95": [
+            0.9265,
+            0.9396
+          ],
+          "recall": 0.9576,
+          "recall_ci95": [
+            0.9531,
+            0.9617
+          ],
+          "f1": 0.9454,
+          "f1_ci95": [
+            0.9406,
+            0.9497
+          ]
+        },
+        "goalkeeper": {
+          "gt": 0,
+          "tp": 0,
+          "fp": 45,
+          "fn": 0,
+          "precision": 0.0,
+          "precision_ci95": [
+            0.0,
+            0.0
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.0
+          ],
+          "f1": 0.0,
+          "f1_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "referee": {
+          "gt": 1123,
+          "tp": 1012,
+          "fp": 123,
+          "fn": 111,
+          "precision": 0.8916,
+          "precision_ci95": [
+            0.8743,
+            0.9088
+          ],
+          "recall": 0.9012,
+          "recall_ci95": [
+            0.881,
+            0.9201
+          ],
+          "f1": 0.8964,
+          "f1_ci95": [
+            0.881,
+            0.9103
+          ]
+        },
+        "ball": {
+          "gt": 737,
+          "tp": 505,
+          "fp": 217,
+          "fn": 232,
+          "precision": 0.6994,
+          "precision_ci95": [
+            0.6653,
+            0.7326
+          ],
+          "recall": 0.6852,
+          "recall_ci95": [
+            0.6494,
+            0.716
+          ],
+          "f1": 0.6923,
+          "f1_ci95": [
+            0.6617,
+            0.7192
+          ]
+        }
+      }
+    },
+    "wbf_rf_gate_050": {
+      "description": "WBF (person/GK/ref) + YOLO-primary / RF-DETR solo gate >= 0.50 (fixed 120px cap)",
+      "micro_precision": 0.9177,
+      "micro_recall": 0.9381,
+      "micro_f1": 0.9278,
+      "micro_f1_ci95": [
+        0.9228,
+        0.9325
+      ],
+      "ball": {
+        "gt": 737,
+        "tp": 492,
+        "fp": 185,
+        "fn": 245,
+        "precision": 0.7267,
+        "precision_ci95": [
+          0.6938,
+          0.7598
+        ],
+        "recall": 0.6676,
+        "recall_ci95": [
+          0.6315,
+          0.6988
+        ],
+        "f1": 0.6959,
+        "f1_ci95": [
+          0.6667,
+          0.7244
+        ]
+      },
+      "per_class": {
+        "player": {
+          "gt": 12334,
+          "tp": 11811,
+          "fp": 841,
+          "fn": 523,
+          "precision": 0.9335,
+          "precision_ci95": [
+            0.9265,
+            0.9396
+          ],
+          "recall": 0.9576,
+          "recall_ci95": [
+            0.9531,
+            0.9617
+          ],
+          "f1": 0.9454,
+          "f1_ci95": [
+            0.9406,
+            0.9497
+          ]
+        },
+        "goalkeeper": {
+          "gt": 0,
+          "tp": 0,
+          "fp": 45,
+          "fn": 0,
+          "precision": 0.0,
+          "precision_ci95": [
+            0.0,
+            0.0
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.0
+          ],
+          "f1": 0.0,
+          "f1_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "referee": {
+          "gt": 1123,
+          "tp": 1012,
+          "fp": 123,
+          "fn": 111,
+          "precision": 0.8916,
+          "precision_ci95": [
+            0.8743,
+            0.9088
+          ],
+          "recall": 0.9012,
+          "recall_ci95": [
+            0.881,
+            0.9201
+          ],
+          "f1": 0.8964,
+          "f1_ci95": [
+            0.881,
+            0.9103
+          ]
+        },
+        "ball": {
+          "gt": 737,
+          "tp": 492,
+          "fp": 185,
+          "fn": 245,
+          "precision": 0.7267,
+          "precision_ci95": [
+            0.6938,
+            0.7598
+          ],
+          "recall": 0.6676,
+          "recall_ci95": [
+            0.6315,
+            0.6988
+          ],
+          "f1": 0.6959,
+          "f1_ci95": [
+            0.6667,
+            0.7244
+          ]
+        }
+      }
+    },
+    "wbf_old_cap40_yolo_solo_ball": {
+      "description": "WBF (person/GK/ref) + YOLO26 solo ball (OLD 40px cap check)",
+      "micro_precision": 0.9217,
+      "micro_recall": 0.9286,
+      "micro_f1": 0.9251,
+      "micro_f1_ci95": [
+        0.9199,
+        0.9299
+      ],
+      "ball": {
+        "gt": 737,
+        "tp": 358,
+        "fp": 111,
+        "fn": 379,
+        "precision": 0.7633,
+        "precision_ci95": [
+          0.7273,
+          0.8023
+        ],
+        "recall": 0.4858,
+        "recall_ci95": [
+          0.4479,
+          0.5234
+        ],
+        "f1": 0.5937,
+        "f1_ci95": [
+          0.5582,
+          0.626
+        ]
+      },
+      "per_class": {
+        "player": {
+          "gt": 12334,
+          "tp": 11811,
+          "fp": 841,
+          "fn": 523,
+          "precision": 0.9335,
+          "precision_ci95": [
+            0.9265,
+            0.9396
+          ],
+          "recall": 0.9576,
+          "recall_ci95": [
+            0.9531,
+            0.9617
+          ],
+          "f1": 0.9454,
+          "f1_ci95": [
+            0.9406,
+            0.9497
+          ]
+        },
+        "goalkeeper": {
+          "gt": 0,
+          "tp": 0,
+          "fp": 45,
+          "fn": 0,
+          "precision": 0.0,
+          "precision_ci95": [
+            0.0,
+            0.0
+          ],
+          "recall": 0.0,
+          "recall_ci95": [
+            0.0,
+            0.0
+          ],
+          "f1": 0.0,
+          "f1_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "referee": {
+          "gt": 1123,
+          "tp": 1012,
+          "fp": 123,
+          "fn": 111,
+          "precision": 0.8916,
+          "precision_ci95": [
+            0.8743,
+            0.9088
+          ],
+          "recall": 0.9012,
+          "recall_ci95": [
+            0.881,
+            0.9201
+          ],
+          "f1": 0.8964,
+          "f1_ci95": [
+            0.881,
+            0.9103
+          ]
+        },
+        "ball": {
+          "gt": 737,
+          "tp": 358,
+          "fp": 111,
+          "fn": 379,
+          "precision": 0.7633,
+          "precision_ci95": [
+            0.7273,
+            0.8023
+          ],
+          "recall": 0.4858,
+          "recall_ci95": [
+            0.4479,
+            0.5234
+          ],
+          "f1": 0.5937,
+          "f1_ci95": [
+            0.5582,
+            0.626
+          ]
+        }
+      }
+    }
+  }
+}

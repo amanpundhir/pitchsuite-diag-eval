@@ -1,0 +1,50 @@
+\begin{table*}[t]
+\centering\small
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Metric ($N=58$ valid seqs) & Mean & Std & 95\% CI \\
+\midrule
+Image HOTA & 0.4941 & 0.1003 & [0.4689, 0.5195] \\
+Image DetA / AssA & 0.6473 / 0.3842 & 0.0906 / 0.1166 & [0.6233, 0.6692] \\
+Image LocA & 0.8464 & 0.0182 & [0.8419, 0.8514] \\
+IDF1 & 0.5613 & 0.1226 & [0.5294, 0.5920] \\
+\midrule
+Pitch HOTA@5\,m & 0.3964 & 0.1027 & [0.3709, 0.4231] \\
+\textbf{GS-HOTA@5\,m (role+team)} & \textbf{0.3813} & \textbf{0.1019} & \textbf{[0.3546, 0.4084]} \\
+GS-DetA / GS-AssA@5\,m & 0.4595 / 0.3261 & 0.1302 / 0.1072 & [0.4243, 0.4926] \\
+GS-LocA@5\,m & 0.8349 & 0.0342 & [0.8266, 0.8435] \\
+GS-HOTA strict (no OCR)* & 0.1489 & 0.0561 & [0.1355, 0.1629] \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\footnotesize (a) End-to-end accuracy ($0$ $y$-flips, $0$ errors, 4.23\,h on 2$\times$T4).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\textwidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Proxy Metric & $r_{\mathrm{GS}}$ & $q_{\mathrm{BH}}$ & $\rho_{\mathrm{GS}}$ & $r_{\mathrm{IDF1}}$ & $q_{\mathrm{BH}}$ \\
+\midrule
+Wide Cal.\ Cov.\ (\%) & +0.088 & 0.634 & +0.099 & -0.004 & 0.975 \\
+Ball Traj.\ Cov.\ (\%) & -0.204 & 0.215 & -0.213 & -0.216 & 0.194 \\
+Ball Det.\ Raw (\%) & +0.243 & 0.131 & +0.273 & +0.008 & 0.975 \\
+Pass-1 $H$ Jump p95 (m) & +0.034 & 0.901 & -0.005 & +0.054 & 0.827 \\
+Pass-2 $H$ Jump p95 (m) & -0.276 & 0.080 & -0.313 & -0.322 & 0.035 \\
+Short Tracks $<\!25$\,f (\%) & -0.174 & 0.298 & -0.194 & -0.142 & 0.400 \\
+Unique Track IDs & \textbf{-0.516} & $<\!10^{-4}$ & -0.462 & -0.726 & $<\!10^{-4}$ \\
+Frag.\ Ratio & \textbf{-0.556} & $<\!10^{-4}$ & -0.511 & -0.743 & $<\!10^{-4}$ \\
+Median Track Len.\ (f) & \textbf{+0.583} & $<\!10^{-4}$ & +0.551 & +0.552 & $<\!10^{-4}$ \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\footnotesize (b) Pearson $r$, Spearman $\rho$, and BH-FDR $q_{\mathrm{BH}}$ ($m{=}36$ tests).
+\end{minipage}
+\caption{\textbf{Full official SoccerNet-GSR validation audit ($N=58$ clips, 43{,}500 frames; caveat: deployed \texttt{RF-DETR} saw 44/58 sequences in its 75/25 training split).} (a) Phase-1-fixed pipeline with \texttt{timm} Re-ID fallback (no \texttt{torchreid} wheel in Kaggle env); *strict matching penalizes missing jersey OCR (non-comparable test-split \texttt{sn-gamestate} w/ OCR: $0.2226$~\cite{somers2024soccernetgsr}). (b) \emph{Wide Cal.\ Cov.} exhibits severe ceiling saturation ($57/58$ clips at $100\%$). After Benjamini--Hochberg FDR correction across $m{=}36$ tests, \emph{Pass-2 $H$ Jump p95} Pearson vs.\ GS-HOTA drops to $q_{\mathrm{BH}}{=}0.080$, while continuity/fragmentation proxies remain strongly significant ($q_{\mathrm{BH}}{<}10^{-4}$).}
+\label{tab:soccernet_gsr}
+\end{table*}
