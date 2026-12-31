@@ -1,5 +1,5 @@
 \begin{table*}[t]
-\centering\small
+\centering\small\renewcommand{\arraystretch}{1.12}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrrrrr}
 \toprule
@@ -13,6 +13,8 @@ Configuration (5-clip macro mean, 750\,f each) & Cal P1 & Cal P2 & Wide Cal & Al
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Controlled one-variable-at-a-time ablation on the fixed codebase (5-clip macro mean).} Percentages in \%. Each row enables one module over the row above using \texttt{yolo\_primary\_rf\_gate} (conf$\ge$0.50, 120\,px guard). \emph{Ball Det} is a raw coverage proxy without FP rate (contrasted with dual-branch trajectory coverage 99.65--99.95\% across all rows). In row~(e), purity splitting expands IDs from \AblEPreSplit{} to \AblEPostSplit{} before shadow-Lab stitching merges 48.7\% back to \AblEIDs{}: this lowers $<\!25$\,f fragments (13.71\,pts) but \emph{raises} raw IDs and Frag Ratio---which correlate negatively with GS-HOTA (Table~\ref{tab:soccernet_gsr}b)---unless paired with global tracklet gluing (Table~\ref{tab:sngsr_comparison}, B-OSNet).}
+\caption{\textbf{Controlled cumulative ablation on the fixed codebase (5-clip macro mean, values in \%).} Each row enables one module over the row above using \texttt{yolo\_primary\_rf\_gate} (conf$\ge$0.50, 120\,px guard).}
 \label{tab:controlled_ablation}
+\vspace{2pt}
+\parbox{\textwidth}{\footnotesize\textit{Note.} \emph{Ball Det} is raw detector-only coverage (dual-branch trajectory coverage is 99.65--99.95\% across all rows). In row~(e), purity splitting expands IDs from \AblEPreSplit{} to \AblEPostSplit{} before stitching merges 48.7\% back to \AblEIDs{} (see Sec.~\ref{sec:ablation}).}
 \end{table*}

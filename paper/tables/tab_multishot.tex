@@ -1,5 +1,5 @@
 \begin{table*}[t]
-\centering\small
+\centering\small\renewcommand{\arraystretch}{1.12}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrrrr}
 \toprule
@@ -13,6 +13,8 @@ Match Clip (Split) & Shots (wide) & Wide Cal (\%) & All Cal (\%) & Ball Det (\%)
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Unified full-pipeline evaluation across all five 750-frame clips (config~(e), fixed codebase).} Reports total (and wide-tagged) shots, calibration coverage, raw detector-only vs.\ dual-branch trajectory ball coverage, track IDs, fragmentation ratio, and homography jump tails. Structurally capped roster counts are omitted because they reflect analyst-supplied lineup limits rather than learned accuracy; on \texttt{INT--JUV}, only one referee remained persistently visible during the calibrated wide tactical shots.}
+\caption{\textbf{Full-pipeline evaluation across five 750-frame broadcast clips (config~(e), fixed codebase).} Reports shot counts, calibration coverage, raw vs.\ dual-branch ball coverage, track IDs, fragmentation ratio, and homography jump tails.}
 \label{tab:multishot}
+\vspace{2pt}
+\parbox{\textwidth}{\footnotesize\textit{Note.} Structurally capped roster counts are omitted because they reflect analyst-supplied lineup limits rather than learned accuracy. On \texttt{INT--JUV}, only one referee remained persistently visible during calibrated wide shots.}
 \end{table*}

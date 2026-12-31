@@ -1,5 +1,5 @@
 \begin{table*}[t]
-\centering\small\renewcommand{\arraystretch}{0.82}
+\centering\small\renewcommand{\arraystretch}{1.04}
 \begin{minipage}[t]{0.36\textwidth}
 \centering
 \resizebox{\linewidth}{!}{%
@@ -22,7 +22,7 @@ GS-HOTA strict (no OCR)* & 0.1489 & 0.0561 & [0.1355, 0.1629] \\
 \bottomrule
 \end{tabular}%
 }
-\vspace{2pt}
+\vspace{3pt}
 \footnotesize (a) End-to-end accuracy ($0$ $y$-flips, $0$ errors, 4.23\,h, 2$\times$T4).
 \end{minipage}\hfill
 \begin{minipage}[t]{0.625\textwidth}
@@ -44,9 +44,11 @@ Median Track Len.\ (f) & \textbf{+0.583} [+0.40,+0.71] & $<\!10^{-4}$ & +0.551 &
 \bottomrule
 \end{tabular}%
 }
-\vspace{2pt}
+\vspace{3pt}
 \footnotesize (b) Full $m{=}36$ BH-FDR ($N{=}58$) + train-disjoint $N{=}14$ ($m{=}36$, conserv.).
 \end{minipage}
-\caption{\textbf{SoccerNet-GSR validation audit ($N{=}58$ clips in HF \texttt{valid.zip}, 43{,}500 frames; \emph{descriptive}: \texttt{RF-DETR} saw 44/58 sequences in training).} (a) Baseline with \texttt{timm} Re-ID fallback; DetA and AssA carry separate 95\% bootstrap CIs. *Strict matching penalizes missing jersey OCR (non-comparable test-split \texttt{sn-gamestate} w/ OCR: $0.2226$~\cite{somers2024soccernetgsr}). (b) Full Benjamini--Hochberg FDR ($m{=}36$ tests: 9 proxies $\times$ 2 targets $\times$ Pearson/Spearman) for both $N{=}58$ and training-disjoint $N{=}14$ (keeping the 4 undefined constant-vector \emph{Wide Cal.} tests at $p{=}1.0$, conservative; \texttt{YOLO26m} checkpoint-selection exposure disclosed). $^\dagger$Analytical Fisher-$z$ 95\% CI ($[-0.17, +0.34]$) used for \emph{Wide Cal.\ Cov.} because 57/58 clips sit at $100\%$, dropping 37.3\% of bootstrap resamples as zero-variance. Controlling for median concurrent entities ($750$\,f fixed duration), uncoupled proxies stay strong (\emph{Unique IDs} $r_{\mathrm{part}}{=}-0.502$, $p{=}6.0\!\times\!10^{-5}$; \emph{Track Len.} $r_{\mathrm{part}}{=}+0.642$, $p{=}5.8\!\times\!10^{-8}$), confirming the \emph{Frag.\ Ratio} result ($r_{\mathrm{part}}{=}-0.705$) is not purely a ratio-denominator artefact.}
+\caption{\textbf{Descriptive SoccerNet-GSR validation audit ($N{=}58$, 43{,}500 frames) and proxy-validity correlations.} Panel~(a) reports baseline tracking accuracy with separate 95\% CIs; panel~(b) tests nine proxies against GS-HOTA@5\,m and IDF1 under $m{=}36$ BH-FDR correction alongside the training-disjoint $N{=}14$ subset.}
 \label{tab:soccernet_gsr}
+\vspace{2pt}
+\parbox{\textwidth}{\footnotesize\textit{Notes.} Descriptive because \texttt{RF-DETR} saw 44/58 sequences during training (\texttt{YOLO26m} checkpoint-selection exposure disclosed). *Strict matching penalizes missing jersey OCR (non-comparable test-split \texttt{sn-gamestate} w/ OCR: $0.2226$~\cite{somers2024soccernetgsr}). $^\dagger$Analytical Fisher-$z$ 95\% CI used because 57/58 clips sit at $100\%$ (37.3\% of bootstrap resamples have zero variance). Uncoupled partial correlations are reported in Sec.~\ref{sec:sngsr_proxy}.}
 \end{table*}

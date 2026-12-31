@@ -1,5 +1,5 @@
 \begin{table*}[t]
-\centering\small
+\centering\small\renewcommand{\arraystretch}{1.12}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrll}
 \toprule
@@ -13,6 +13,8 @@ SN-GSR \texttt{valid} (train-disjoint) & \textbf{14 seqs (10{,}500\,f)} & Offici
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Summary of datasets, evaluation splits, overlap status, and inferential roles.} Paired Re-ID and gluing ablations rely exclusively on the training-disjoint $N{=}14$ SN-GSR subset (zero training overlap; \texttt{YOLO26m} and \texttt{OSNet-AIN} checkpoint-selection exposure disclosed). The full $N{=}58$ SN-GSR analysis is descriptive due to \texttt{RF-DETR}'s 75/25 training split. For Soccana~V1, the original Kaggle \texttt{YOLO26m} training image-hash manifest is unavailable, so complete leakage exclusion cannot be established.}
+\caption{\textbf{Evaluation splits, ground truth, overlap status, and inferential roles.} Paired Re-ID and gluing ablations use only the training-disjoint $N{=}14$ SN-GSR subset; the full $N{=}58$ audit is descriptive.}
 \label{tab:splits}
+\vspace{2pt}
+\parbox{\textwidth}{\footnotesize\textit{Note.} \texttt{YOLO26m} and \texttt{OSNet-AIN} had checkpoint-selection exposure on \texttt{valid.zip} (zero training overlap). For Soccana~V1, the original Kaggle \texttt{YOLO26m} training image-hash manifest is unavailable; complete leakage exclusion cannot be established.}
 \end{table*}

@@ -1,5 +1,5 @@
 \begin{table*}[t]
-\centering\small
+\centering\small\renewcommand{\arraystretch}{1.12}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrrrr}
 \toprule
@@ -15,6 +15,8 @@ Raw \texttt{PnLCalib} ($n{=}2{,}020$) & 64.39 [62.86, 66.05] & 69.23 [68.02, 70.
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Full SoccerNet-Calibration test split evaluation ($N{=}3{,}137$, per-image \texttt{reset\_shot()} isolation).} Out of 3,143 JSON files, 3,141 are image/label pairs (skipping 2 metadata files and 4 without $Z{=}0$ segments). Reports CR, official 960$\times$540 $Z{=}0$ conditional Acc@5, unconditional \textbf{CR$\times$Acc@5}, global micro JaC@5, $^\dagger$per-image median-of-medians (pooled point medians: Raw \CalibRawMed\,m, Gated \CalibGateMed\,m, Live \CalibLiveMed\,m, Replay \CalibReplayMed\,m, Zoom \CalibZoomMed\,m), pooled mean and p95 errors with 1{,}000-resample bootstrap 95\% CIs (400 for p95), and $180^\circ$ mirror-flip counts. Note that the gate trades $-3.95$\,pp coverage (124 images) for a $14.2\times$ reduction in conditional tail-driven mean error and $-37.1\%$ fewer FP line segments ($6{,}144\!\to\!3{,}864$, TP $11{,}510\!\to\!11{,}382$). Mean latency: 262.9\,ms/image.}
+\caption{\textbf{Full SoccerNet-Calibration test-split evaluation ($N{=}3{,}137$) using per-image \texttt{reset\_shot()} isolation.} Reports coverage, conditional and unconditional accuracy, localization error, and $180^\circ$ mirror-flip frequency. The geometric gate rejects 124 degenerate images, cutting conditional mean error $14.2\times$ at a small coverage cost.}
 \label{tab:calib_gt}
+\vspace{2pt}
+\parbox{\textwidth}{\footnotesize\textit{Notes.} Of 3{,}143 JSON files, 3{,}141 are image/label pairs (2 metadata files and 4 without $Z{=}0$ segments excluded). Acc@5/JaC@5 use official $960{\times}540$ $Z{=}0$ evaluation; 95\% CIs use 1{,}000 bootstrap resamples (400 for p95). $^\dagger$Per-image median-of-medians; pooled point medians are Raw \CalibRawMed\,m, Gated \CalibGateMed\,m, Live \CalibLiveMed\,m, Replay \CalibReplayMed\,m, Zoom \CalibZoomMed\,m. FP line segments drop $6{,}144\!\to\!3{,}864$ ($-37.1\%$; TP $11{,}510\!\to\!11{,}382$). Mean latency: 262.9\,ms/image.}
 \end{table*}

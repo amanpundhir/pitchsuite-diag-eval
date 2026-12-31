@@ -1,5 +1,5 @@
 \begin{table*}[t]
-\centering\small
+\centering\small\renewcommand{\arraystretch}{1.12}
 \begin{minipage}[t]{0.51\textwidth}
 \centering
 \resizebox{\linewidth}{!}{%
@@ -13,7 +13,7 @@ Euclidean RGB & 2.33 & 3.41 & \textbf{3.87} & \textbf{4.45} & 3.654 / 0.9869 / \
 \bottomrule
 \end{tabular}%
 }
-\vspace{2pt}
+\vspace{3pt}
 \footnotesize (a) Torso color-space ablation (750 sampled frames, $n^+{=}289$, $n^-{=}7{,}619$).
 \end{minipage}\hfill
 \begin{minipage}[t]{0.47\textwidth}
@@ -29,9 +29,11 @@ HSV Bhattacharyya ($\tau{=}0.45$) & 11 & 0 & 2 & \textbf{1.000} & \textbf{0.846}
 \bottomrule
 \end{tabular}%
 }
-\vspace{2pt}
+\vspace{3pt}
 \footnotesize (b) Hard-cut detection vs.\ 13 pixel-verified cuts ($\pm 3$\,f tolerance).
 \end{minipage}
-\caption{\textbf{Standalone component diagnostics across the five 30\,s broadcast clips.} (a) Shadow-weighted Lab ($w_L{=}0.35$) wins sharply on shadowed clips (\texttt{Dev-Clip}, \texttt{BAY--SCF}; RGB drops to $d'{=}2.33$), yet regresses on uniform-lighting white-vs-dark kits (\texttt{SNGS-002}, \texttt{INT--JUV}), where unweighted Lab achieves the highest macro AUC (0.9926). Note: \texttt{BAR--RMA} (not shown) scores $4.18/4.18/4.21$. (b) Track-turnover Alg.~\ref{alg:turnover} produces 2 false cuts inside \texttt{BAY--SCF} continuous play and misses 6 cuts where $<\!4$ tracks survive; Pass-1 HS+Canny and HSV Bhattacharyya ($\tau{=}0.45$) each match 11/13 cuts with 0 FPs, with complementary misses: Pass-1 HS+Canny misses \texttt{BAR--RMA} (\texttt{f=20,660}), while standalone HSV misses two green-on-green cuts on \texttt{INT--JUV} (\texttt{f=531,651}) that \texttt{shots.json} caught.}
+\caption{\textbf{Standalone component diagnostics across the five 30\,s broadcast clips.} Compares torso color-space separability~(a) and hard-cut detection precision/recall~(b).}
 \label{tab:v5_diag}
+\vspace{2pt}
+\parbox{\textwidth}{\footnotesize\textit{Note.} \texttt{BAR--RMA} (omitted for width) scores $d'{=}4.18 / 4.18 / 4.21$ across weighted Lab, unweighted Lab, and RGB. Complementary cut misses are detailed in Sec.~\ref{sec:ablation}.}
 \end{table*}
