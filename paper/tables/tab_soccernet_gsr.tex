@@ -32,7 +32,7 @@ GS-HOTA strict (no OCR)* & 0.1489 & 0.0561 & [0.1355, 0.1629] \\
 \toprule
 Proxy Metric & $r_{\mathrm{GS}}$ [95\% CI] & $q^P_{\mathrm{GS}}$ & $\rho_{\mathrm{GS}}$ & $q^S_{\mathrm{GS}}$ & $r_{\mathrm{ID}}$ & $q^P_{\mathrm{ID}}$ & $\rho_{\mathrm{ID}}$ & $q^S_{\mathrm{ID}}$ & $r_{\mathrm{GS}}^{(14)}$ ($q$) \\
 \midrule
-Wide Cal.\ Cov.\ (\%) & +0.088 [+0.06,+0.19] & 0.634 & +0.099 & 0.592 & -0.004 & 0.975 & +0.028 & 0.913 & -- (--) \\
+Wide Cal.\ Cov.\ (\%) & +0.088 [-0.17,+0.34]$^\dagger$ & 0.634 & +0.099 & 0.592 & -0.004 & 0.975 & +0.028 & 0.913 & -- (--) \\
 Ball Traj.\ Cov.\ (\%) & -0.204 [-0.41,+0.01] & 0.215 & -0.213 & 0.194 & -0.216 & 0.194 & -0.162 & 0.337 & +0.056 (1.000) \\
 Ball Det.\ Raw (\%) & +0.243 [-0.02,+0.46] & 0.131 & +0.273 & 0.080 & +0.008 & 0.975 & +0.129 & 0.446 & +0.105 (1.000) \\
 Pass-1 $H$ Jump p95 (m) & +0.034 [-0.18,+0.24] & 0.901 & -0.005 & 0.975 & +0.054 & 0.827 & +0.037 & 0.901 & -0.481 (0.196) \\
@@ -45,8 +45,8 @@ Median Track Len.\ (f) & \textbf{+0.583} [+0.40,+0.71] & $<\!10^{-4}$ & +0.551 &
 \end{tabular}%
 }
 \vspace{2pt}
-\footnotesize (b) Full $m{=}36$ BH-FDR ($N{=}58$) + held-out $N{=}14$.
+\footnotesize (b) Full $m{=}36$ BH-FDR ($N{=}58$) + held-out $N{=}14$ ($m{=}36$, conserv.).
 \end{minipage}
-\caption{\textbf{Full official SoccerNet-GSR validation audit ($N{=}58$ clips, 43{,}500 frames; \emph{descriptive}: \texttt{RF-DETR} saw 44/58 sequences in training).} (a) Baseline with \texttt{timm} Re-ID fallback; DetA and AssA now carry separate 95\% bootstrap CIs. *Strict matching penalizes missing jersey OCR (non-comparable test-split \texttt{sn-gamestate} w/ OCR: $0.2226$~\cite{somers2024soccernetgsr}). (b) Complete Benjamini--Hochberg FDR table reporting adjusted $q$-values for \emph{both} Pearson ($q^P$) and Spearman ($q^S$) across all $m{=}36$ tests, plus 95\% bootstrap CIs on $r_{\mathrm{GS}}$ ($B{=}5{,}000$) and the strictly held-out $N{=}14$ check (final column; \emph{Wide Cal.\ Cov.} is identically $100\%$ on all 14/14 clips, so $r$ is undefined). All $N{=}58$ sequences have identical duration ($750$\,f); partial correlations controlling for median concurrent entities remain strong for Frag.\ Ratio ($r{=}-0.705$, $p{=}6.7\!\times\!10^{-10}$), Track Len.\ ($r{=}+0.642$), and Unique IDs ($r{=}-0.502$).}
+\caption{\textbf{SoccerNet-GSR validation audit ($N{=}58$ clips in HF \texttt{valid.zip}, 43{,}500 frames; \emph{descriptive}: \texttt{RF-DETR} saw 44/58 sequences in training).} (a) Baseline with \texttt{timm} Re-ID fallback; DetA and AssA carry separate 95\% bootstrap CIs. *Strict matching penalizes missing jersey OCR (non-comparable test-split \texttt{sn-gamestate} w/ OCR: $0.2226$~\cite{somers2024soccernetgsr}). (b) Full Benjamini--Hochberg FDR ($m{=}36$ tests: 9 proxies $\times$ 2 targets $\times$ Pearson/Spearman) for both $N{=}58$ and held-out $N{=}14$ (keeping the 4 undefined constant-vector \emph{Wide Cal.} tests at $p{=}1.0$, conservative). $^\dagger$Analytical Fisher-$z$ 95\% CI ($[-0.17, +0.34]$) used for \emph{Wide Cal.\ Cov.} because 57/58 clips sit at $100\%$, dropping 37.3\% of bootstrap resamples as zero-variance. Partial correlations controlling for median concurrent entities ($750$\,f fixed duration): Frag.\ Ratio $r{=}-0.705$ ($p{=}6.7\!\times\!10^{-10}$), Track Len.\ $r{=}+0.642$, Unique IDs $r{=}-0.502$.}
 \label{tab:soccernet_gsr}
 \end{table*}

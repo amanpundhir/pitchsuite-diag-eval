@@ -118,7 +118,12 @@
           "loo_range": [
             0.0863,
             0.0942
-          ]
+          ],
+          "ci95_fisher_z": [
+            -0.1742,
+            0.3387
+          ],
+          "boot_resamples_dropped_pct": 37.3
         },
         "GS_HOTA_5m_spearman": {
           "stat": 0.0989,
@@ -1082,7 +1087,9 @@
       "wins": 0,
       "losses": 14,
       "ties": 0,
-      "wilcoxon_p": 0.000978706525317055
+      "wilcoxon_p": 0.000978706525317055,
+      "wilcoxon_method": "approx (integer ties)",
+      "sign_test_exact_p": 0.000122
     }
   },
   "run2_osnet_per_seq_n14": [
@@ -1481,7 +1488,9 @@
         "wins": 0,
         "losses": 14,
         "ties": 0,
-        "wilcoxon_p": 0.0009506753746210517
+        "wilcoxon_p": 0.0009506753746210517,
+        "wilcoxon_method": "approx (integer ties)",
+        "sign_test_exact_p": 0.000122
       }
     }
   },
