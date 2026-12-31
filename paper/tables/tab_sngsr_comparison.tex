@@ -5,18 +5,19 @@
 \toprule
 System / Variant & Split & Img HOTA & IDF1 & Pitch@5\,m & GS-HOTA@5\,m & GS-DetA & GS-AssA & Unique IDs \\
 \midrule
-A0: \texttt{OSNet-AIN} only (EMA=0.25) & Held-out ($N{=}14$) & 0.4921 & 0.5449 & 0.3892 & \textbf{0.3623} & 0.4403 & 0.3120 & 60.43 \\
-A1: \texttt{OSNet-AIN} + EMA=0.22 (isolated) & Held-out ($N{=}14$) & \textbf{0.4955} & 0.5492 & 0.3838 & 0.3573 & 0.4332 & 0.3078 & 59.29 \\
-B: A1 + cached-SigLIP Global Gluing & Held-out ($N{=}14$) & 0.4930 & 0.5593 & 0.3809 & 0.3544 & 0.4332 & 0.3024 & \textbf{49.93} \\
+Base (\texttt{timm} fallback, no glue) & Held-out ($N{=}14$) & 0.5148 & 0.5823 & 0.4104 & 0.4067 & \textbf{0.4984} & 0.3433 & 60.14 \\
+A0: \texttt{OSNet-AIN} only (EMA=0.25) & Held-out ($N{=}14$) & 0.4921 & 0.5449 & 0.3892 & 0.3623 & 0.4403 & 0.3120 & 60.43 \\
+A1: \texttt{OSNet-AIN} + EMA=0.22 (isolated) & Held-out ($N{=}14$) & 0.4955 & 0.5492 & 0.3838 & 0.3573 & 0.4332 & 0.3078 & 59.29 \\
+B-SigLIP: A1 + cached-SigLIP Global Gluing & Held-out ($N{=}14$) & 0.4930 & 0.5593 & 0.3809 & 0.3544 & 0.4332 & 0.3024 & 49.93 \\
+\textbf{B-OSNet: \texttt{OSNet-AIN} + EMA=0.22 + OSNet-Glue} & Held-out ($N{=}14$) & \textbf{0.5896} & \textbf{0.7261} & \textbf{0.4668} & \textbf{0.4318} & 0.4684 & \textbf{0.4128} & \textbf{25.79} \\
 \midrule
-Base (\texttt{timm} fallback, no glue) & All valid ($N{=}58$)$^\ddagger$ & 0.4941 & 0.5613 & 0.3964 & 0.3813 & 0.4595 & 0.3261 & 61.21 \\
-\textbf{+ \texttt{OSNet-AIN} + EMA=0.22 + OSNet-Glue} & All valid ($N{=}58$)$^\ddagger$ & \textbf{0.5565} & \textbf{0.6870} & \textbf{0.4286} & \textbf{0.3954} & 0.4265 & \textbf{0.3791} & \textbf{27.12} \\
+\emph{Secondary (all valid):} \textbf{B-OSNet} & All valid ($N{=}58$)$^\ddagger$ & 0.5565 & 0.6870 & 0.4286 & 0.3954 & 0.4265 & 0.3791 & 27.12 \\
 \midrule
 \emph{Ref (non-comparable):} \texttt{sn-gamestate}~\cite{somers2024soccernetgsr}* & Test (strict w/ OCR) & -- & -- & -- & 0.2226* & -- & -- & -- \\
 \emph{Ref (non-comparable):} Constructor Tech~\cite{golovkin2025broadcast}* & Test (strict w/ OCR) & -- & -- & -- & 0.5582* & 0.4167* & 0.7486* & -- \\
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Un-confounded SN-GSR ablation: strictly held-out $N{=}14$ (top, zero \texttt{RF-DETR} leakage, zero blank cells) and secondary full-split $N{=}58$ (middle).} On the 14 unseen clips, isolating tighter causal EMA (\textbf{A0$\to$A1}: $0.25\!\to\!0.22$) directly explains the pitch-space drop (Pitch@5\,m $0.3892\!\to\!0.3838$, GS-DetA $0.4403\!\to\!0.4332$), while gluing with cached \texttt{SigLIP} embeddings (\textbf{A1$\to$B}) lowers unique IDs ($59.29\!\to\!49.93$) and lifts IDF1 ($+1.01$\,pts) yet slightly dips GS-AssA ($-0.54$\,pts), contrasting with the larger $N{=}58$ gain from gluing with fine-tuned \texttt{OSNet-AIN} embeddings (IDF1 $+12.57$\,pts, $2.26\times$ fewer IDs). $^\ddagger$\texttt{RF-DETR} saw 44/58 sequences in 75/25 training. *Published test-split strict-OCR references are \textbf{not directly comparable} to role+team validation scores.}
+\caption{\textbf{Un-confounded, leak-free ablation on the 14 strictly held-out \texttt{SN-GSR} sequences (top, zero \texttt{RF-DETR} leakage, zero blank cells).} All five variants are evaluated on the exact same 14 unseen clips: tightening causal EMA (\textbf{A0$\to$A1}: $0.25\!\to\!0.22$) directly explains the pitch-space drop (Pitch@5\,m 0.3892$\!\to\!$0.3838); gluing with cached \texttt{SigLIP} (\textbf{B-SigLIP}) cuts IDs (59.29$\!\to\!$49.93) and nudges IDF1 ($+1.01$\,pts) while slightly dipping GS-AssA ($-0.54$\,pts); gluing with fine-tuned \texttt{OSNet-AIN} (\textbf{B-OSNet}) lifts IDF1 by $+14.38$\,pts, Img HOTA by $+7.48$\,pts, GS-AssA by $+6.95$\,pts, GS-HOTA@5\,m by $+2.52$\,pts, and cuts unique IDs $2.33\times$ (60.14$\!\to\!$25.79). $^\ddagger$Secondary $N{=}58$ row includes 44/58 sequences seen by \texttt{RF-DETR}. *Published test-split strict-OCR references are \textbf{not directly comparable} to role+team validation scores.}
 \label{tab:sngsr_comparison}
 \end{table*}

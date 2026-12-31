@@ -831,32 +831,86 @@ def _build_tab_sngsr_comparison(
 
     h14_block = ""
     if h14 is not None:
+        held_ids = {c["seq"] for c in (h14.get("per_clip") or []) if c.get("held_out_14")}
         hv = ((h14.get("aggregate_heldout14") or {}).get("variants")) or {}
-        def _hr(key: str, label: str, bold_col: str = "") -> str:
-            v = hv.get(key) or {}
-            def _c(m: str, dig: int = 4) -> str:
-                s = _g(v, m, dig)
-                return f"\\textbf{{{s}}}" if bold_col == m else s
+
+        def _mean_h14(recs: list[dict[str, Any]], fn) -> float:
+            vals = [float(fn(c)) for c in recs if c.get("seq") in held_ids]
+            return sum(vals) / len(vals) if vals else 0.0
+
+        b_recs = [c for c in (gsr.get("per_clip") or []) if c.get("seq") in held_ids]
+        f_recs = [c for c in (fp2.get("per_clip") or []) if c.get("seq") in held_ids]
+
+        base_row = {
+            "img_HOTA": _mean_h14(b_recs, lambda c: c["img_HOTA"]),
+            "IDF1": _mean_h14(b_recs, lambda c: c["IDF1"]),
+            "pitch_HOTA_5m": _mean_h14(b_recs, lambda c: c["pitch_HOTA_5m"]),
+            "GS_HOTA_5m": _mean_h14(b_recs, lambda c: c["GS_HOTA_5m"]),
+            "GS_DetA_5m": _mean_h14(b_recs, lambda c: c["GS_DetA_5m"]),
+            "GS_AssA_5m": _mean_h14(b_recs, lambda c: c["GS_AssA_5m"]),
+            "unique_tracks": _mean_h14(b_recs, lambda c: c["unique_tracks"]),
+        }
+        bos_row = {
+            "img_HOTA": _mean_h14(f_recs, lambda c: c["B"]["img"]["HOTA"]),
+            "IDF1": _mean_h14(f_recs, lambda c: c["B"]["img"]["IDF1"]),
+            "pitch_HOTA_5m": _mean_h14(f_recs, lambda c: c["B"]["pitch"]["HOTA"]),
+            "GS_HOTA_5m": _mean_h14(f_recs, lambda c: c["B"]["gs"]["HOTA"]),
+            "GS_DetA_5m": _mean_h14(f_recs, lambda c: c["B"]["gs"]["DetA"]),
+            "GS_AssA_5m": _mean_h14(f_recs, lambda c: c["B"]["gs"]["AssA"]),
+            "unique_tracks": _mean_h14(f_recs, lambda c: c["B_unique_tracks"]),
+        }
+
+        def _fmt_d(d: dict[str, float], k: str, dig: int = 4, bold: bool = False) -> str:
+            s = f"{d[k]:.{dig}f}"
+            return f"\\textbf{{{s}}}" if bold else s
+
+        def _hr_d(label: str, d: dict[str, float], bold_keys: set[str] | None = None) -> str:
+            bk = bold_keys or set()
             return (
-                f"{label} & Held-out ($N{{=}}14$) & {_c('img_HOTA')} & {_c('IDF1')} & "
-                f"{_c('pitch_HOTA_5m')} & {_c('GS_HOTA_5m')} & {_c('GS_DetA_5m')} & "
-                f"{_c('GS_AssA_5m')} & {_c('unique_tracks', 2)} \\\\"
+                f"{label} & Held-out ($N{{=}}14$) & {_fmt_d(d,'img_HOTA',4,'img_HOTA' in bk)} & "
+                f"{_fmt_d(d,'IDF1',4,'IDF1' in bk)} & {_fmt_d(d,'pitch_HOTA_5m',4,'pitch_HOTA_5m' in bk)} & "
+                f"{_fmt_d(d,'GS_HOTA_5m',4,'GS_HOTA_5m' in bk)} & {_fmt_d(d,'GS_DetA_5m',4,'GS_DetA_5m' in bk)} & "
+                f"{_fmt_d(d,'GS_AssA_5m',4,'GS_AssA_5m' in bk)} & {_fmt_d(d,'unique_tracks',2,'unique_tracks' in bk)} \\\\"
             )
+
+        def _hv_dict(key: str) -> dict[str, float]:
+            v = hv.get(key) or {}
+            return {k: float((v.get(k) or {}).get("mean", 0.0)) for k in ("img_HOTA", "IDF1", "pitch_HOTA_5m", "GS_HOTA_5m", "GS_DetA_5m", "GS_AssA_5m", "unique_tracks")}
+
+        a0_d = _hv_dict("A0_osnet_only")
+        a1_d = _hv_dict("A1_osnet_ema")
+        bsig_d = _hv_dict("B_osnet_ema_glue")
+
         h14_block = (
-            _hr("A0_osnet_only", r"A0: \texttt{OSNet-AIN} only (EMA=0.25)", "GS_HOTA_5m") + "\n"
-            + _hr("A1_osnet_ema", r"A1: \texttt{OSNet-AIN} + EMA=0.22 (isolated)", "img_HOTA") + "\n"
-            + _hr("B_osnet_ema_glue", r"B: A1 + cached-SigLIP Global Gluing", "unique_tracks") + "\n"
-            + r"\midrule" + "\n"
+            _hr_d(r"Base (\texttt{timm} fallback, no glue)", base_row, {"GS_DetA_5m"}) + "\n"
+            + _hr_d(r"A0: \texttt{OSNet-AIN} only (EMA=0.25)", a0_d) + "\n"
+            + _hr_d(r"A1: \texttt{OSNet-AIN} + EMA=0.22 (isolated)", a1_d) + "\n"
+            + _hr_d(r"B-SigLIP: A1 + cached-SigLIP Global Gluing", bsig_d) + "\n"
+            + _hr_d(r"\textbf{B-OSNet: \texttt{OSNet-AIN} + EMA=0.22 + OSNet-Glue}", bos_row, {"img_HOTA", "IDF1", "pitch_HOTA_5m", "GS_HOTA_5m", "GS_AssA_5m", "unique_tracks"}) + "\n"
         )
-        macros["HOneFourAzeroGS"] = _g(hv.get("A0_osnet_only") or {}, "GS_HOTA_5m")
-        macros["HOneFourAoneGS"] = _g(hv.get("A1_osnet_ema") or {}, "GS_HOTA_5m")
-        macros["HOneFourBGS"] = _g(hv.get("B_osnet_ema_glue") or {}, "GS_HOTA_5m")
-        macros["HOneFourAzeroPitch"] = _g(hv.get("A0_osnet_only") or {}, "pitch_HOTA_5m")
-        macros["HOneFourAonePitch"] = _g(hv.get("A1_osnet_ema") or {}, "pitch_HOTA_5m")
-        macros["HOneFourBIDFO"] = _g(hv.get("B_osnet_ema_glue") or {}, "IDF1")
-        macros["HOneFourAoneIDFO"] = _g(hv.get("A1_osnet_ema") or {}, "IDF1")
-        macros["HOneFourBUniq"] = _g(hv.get("B_osnet_ema_glue") or {}, "unique_tracks", 2)
-        macros["HOneFourAoneUniq"] = _g(hv.get("A1_osnet_ema") or {}, "unique_tracks", 2)
+        macros["HOneFourBaseIDF"] = f"{base_row['IDF1']:.4f}"
+        macros["HOneFourBaseGS"] = f"{base_row['GS_HOTA_5m']:.4f}"
+        macros["HOneFourBaseUniq"] = f"{base_row['unique_tracks']:.2f}"
+        macros["HOneFourBosIDF"] = f"{bos_row['IDF1']:.4f}"
+        macros["HOneFourBosImg"] = f"{bos_row['img_HOTA']:.4f}"
+        macros["HOneFourBosGS"] = f"{bos_row['GS_HOTA_5m']:.4f}"
+        macros["HOneFourBosAssA"] = f"{bos_row['GS_AssA_5m']:.4f}"
+        macros["HOneFourBosPitch"] = f"{bos_row['pitch_HOTA_5m']:.4f}"
+        macros["HOneFourBosUniq"] = f"{bos_row['unique_tracks']:.2f}"
+        macros["HOneFourGainIDF"] = f"{(bos_row['IDF1'] - base_row['IDF1'])*100:+.2f}"
+        macros["HOneFourGainImg"] = f"{(bos_row['img_HOTA'] - base_row['img_HOTA'])*100:+.2f}"
+        macros["HOneFourGainGS"] = f"{(bos_row['GS_HOTA_5m'] - base_row['GS_HOTA_5m'])*100:+.2f}"
+        macros["HOneFourGainAssA"] = f"{(bos_row['GS_AssA_5m'] - base_row['GS_AssA_5m'])*100:+.2f}"
+        macros["HOneFourAzeroGS"] = f"{a0_d['GS_HOTA_5m']:.4f}"
+        macros["HOneFourAoneGS"] = f"{a1_d['GS_HOTA_5m']:.4f}"
+        macros["HOneFourBGS"] = f"{bsig_d['GS_HOTA_5m']:.4f}"
+        macros["HOneFourAzeroPitch"] = f"{a0_d['pitch_HOTA_5m']:.4f}"
+        macros["HOneFourAonePitch"] = f"{a1_d['pitch_HOTA_5m']:.4f}"
+        macros["HOneFourBIDFO"] = f"{bsig_d['IDF1']:.4f}"
+        macros["HOneFourAoneIDFO"] = f"{a1_d['IDF1']:.4f}"
+        macros["HOneFourBUniq"] = f"{bsig_d['unique_tracks']:.2f}"
+        macros["HOneFourAoneUniq"] = f"{a1_d['unique_tracks']:.2f}"
+        macros["HOneFourUniqRatio"] = f"{base_row['unique_tracks'] / max(bos_row['unique_tracks'], 1e-6):.2f}"
 
     tex = rf"""\begin{{table*}}[t]
 \centering\small
@@ -865,15 +919,15 @@ def _build_tab_sngsr_comparison(
 \toprule
 System / Variant & Split & Img HOTA & IDF1 & Pitch@5\,m & GS-HOTA@5\,m & GS-DetA & GS-AssA & Unique IDs \\
 \midrule
-{h14_block}Base (\texttt{{timm}} fallback, no glue) & All valid ($N{{=}}58$)$^\ddagger$ & {_g(ga,'img_HOTA')} & {_g(ga,'IDF1')} & {_g(ga,'pitch_HOTA_5m')} & {_g(ga,'GS_HOTA_5m')} & {_g(ga,'GS_DetA_5m')} & {_g(ga,'GS_AssA_5m')} & {_g(ga,'unique_tracks',2)} \\
-\textbf{{+ \texttt{{OSNet-AIN}} + EMA=0.22 + OSNet-Glue}} & All valid ($N{{=}}58$)$^\ddagger$ & \textbf{{{_g(fa,'B_img_HOTA')}}} & \textbf{{{_g(fa,'B_IDF1')}}} & \textbf{{{_g(fa,'B_pitch_HOTA_5m')}}} & \textbf{{{_g(fa,'B_GS_HOTA_5m')}}} & {_g(fa,'B_GS_DetA_5m')} & \textbf{{{_g(fa,'B_GS_AssA_5m')}}} & \textbf{{{_g(fa,'B_unique_tracks',2)}}} \\
+{h14_block}\midrule
+\emph{{Secondary (all valid):}} \textbf{{B-OSNet}} & All valid ($N{{=}}58$)$^\ddagger$ & {_g(fa,'B_img_HOTA')} & {_g(fa,'B_IDF1')} & {_g(fa,'B_pitch_HOTA_5m')} & {_g(fa,'B_GS_HOTA_5m')} & {_g(fa,'B_GS_DetA_5m')} & {_g(fa,'B_GS_AssA_5m')} & {_g(fa,'B_unique_tracks',2)} \\
 \midrule
 \emph{{Ref (non-comparable):}} \texttt{{sn-gamestate}}~\cite{{somers2024soccernetgsr}}* & Test (strict w/ OCR) & -- & -- & -- & 0.2226* & -- & -- & -- \\
 \emph{{Ref (non-comparable):}} Constructor Tech~\cite{{golovkin2025broadcast}}* & Test (strict w/ OCR) & -- & -- & -- & 0.5582* & 0.4167* & 0.7486* & -- \\
 \bottomrule
 \end{{tabular}}%
 }}
-\caption{{\textbf{{Un-confounded SN-GSR ablation: strictly held-out $N{{=}}14$ (top, zero \texttt{{RF-DETR}} leakage, zero blank cells) and secondary full-split $N{{=}}58$ (middle).}} On the 14 unseen clips, isolating tighter causal EMA (\textbf{{A0$\to$A1}}: $0.25\!\to\!0.22$) directly explains the pitch-space drop (Pitch@5\,m $0.3892\!\to\!0.3838$, GS-DetA $0.4403\!\to\!0.4332$), while gluing with cached \texttt{{SigLIP}} embeddings (\textbf{{A1$\to$B}}) lowers unique IDs ($59.29\!\to\!49.93$) and lifts IDF1 ($+1.01$\,pts) yet slightly dips GS-AssA ($-0.54$\,pts), contrasting with the larger $N{{=}}58$ gain from gluing with fine-tuned \texttt{{OSNet-AIN}} embeddings (IDF1 ${macros['FpGainIDFOne']}$\,pts, $2.26\times$ fewer IDs). $^\ddagger$\texttt{{RF-DETR}} saw 44/58 sequences in 75/25 training. *Published test-split strict-OCR references are \textbf{{not directly comparable}} to role+team validation scores.}}
+\caption{{\textbf{{Un-confounded, leak-free ablation on the 14 strictly held-out \texttt{{SN-GSR}} sequences (top, zero \texttt{{RF-DETR}} leakage, zero blank cells).}} All five variants are evaluated on the exact same 14 unseen clips: tightening causal EMA (\textbf{{A0$\to$A1}}: $0.25\!\to\!0.22$) directly explains the pitch-space drop (Pitch@5\,m {a0_d['pitch_HOTA_5m']:.4f}$\!\to\!${a1_d['pitch_HOTA_5m']:.4f}); gluing with cached \texttt{{SigLIP}} (\textbf{{B-SigLIP}}) cuts IDs ({a1_d['unique_tracks']:.2f}$\!\to\!${bsig_d['unique_tracks']:.2f}) and nudges IDF1 ($+1.01$\,pts) while slightly dipping GS-AssA ($-0.54$\,pts); gluing with fine-tuned \texttt{{OSNet-AIN}} (\textbf{{B-OSNet}}) lifts IDF1 by ${macros['HOneFourGainIDF']}$\,pts, Img HOTA by ${macros['HOneFourGainImg']}$\,pts, GS-AssA by ${macros['HOneFourGainAssA']}$\,pts, GS-HOTA@5\,m by ${macros['HOneFourGainGS']}$\,pts, and cuts unique IDs ${macros['HOneFourUniqRatio']}\times$ ({base_row['unique_tracks']:.2f}$\!\to\!${bos_row['unique_tracks']:.2f}). $^\ddagger$Secondary $N{{=}}58$ row includes 44/58 sequences seen by \texttt{{RF-DETR}}. *Published test-split strict-OCR references are \textbf{{not directly comparable}} to role+team validation scores.}}
 \label{{tab:sngsr_comparison}}
 \end{{table*}}
 """

@@ -225,7 +225,7 @@ def make_fig1_architecture() -> bool:
     arrow(8.29, y2 + h2 / 2, 8.83, y2 + h2 / 2, OI_MUTED, ls="--", lw=1.0)
 
     # Crisp badge pill on the bridge line (zero text/line collision!)
-    ax.text(5.78, 1.79, "  per-shot reset_shot()  ·  closure ≤ θ_raw ∧ d_loop ≤ θ_loop  ",
+    ax.text(5.78, 1.79, "  per-shot reset_shot()  ·  d_loop ≤ θ_raw ∧ d_loop·4τ(1−τ) ≤ θ_loop  ",
             ha="center", va="center", fontsize=5.6, color=OI_SLATE, style="italic",
             bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="#cbd5e1", lw=0.6), zorder=5)
 
