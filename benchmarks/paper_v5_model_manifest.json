@@ -1,0 +1,133 @@
+{
+  "note": "SHA-256 digests of locally deployed model checkpoints. Raw Kaggle detector training image-hash manifests are NOT archived locally.",
+  "models": {
+    "yolo26m_1024_best_pt": {
+      "path": "models/detector/best_1024.pt",
+      "bytes": 44050841,
+      "sha256": "d10e1d08a005b1bdcdfbc51b223c86bf25f1a68a9d9a26730e87745d2af5c061"
+    },
+    "yolo26m_1024_fp16_onnx": {
+      "path": "models/detector/best_1024.fp16.onnx",
+      "bytes": 41097058,
+      "sha256": "f449e6f05774356edbbc25dfb58797aa949f957bc701de4ed2efe30fb297fdc3"
+    },
+    "yolo26m_1024_engine": {
+      "path": "models/detector/best_1024.engine",
+      "bytes": 42767876,
+      "sha256": "a9af576d9a45a1fd2f99a064dd8a67fd47095cc6580be2dbf34634d2c1268401"
+    },
+    "rfdetr_large_ema_pth": {
+      "path": "models/detector_rfdetr_large/checkpoint_best_ema.pth",
+      "bytes": 134836709,
+      "sha256": "dabfe498d4f429fc74f1bb1c5e3200b3a789158f54435b04ac67eed3c74d3a94"
+    },
+    "rfdetr_large_onnx": {
+      "path": "models/detector_rfdetr_large/rfdetr-large.onnx",
+      "bytes": 127834420,
+      "sha256": "f0a865ff645f6b572a520ac31db4f7f9d142466c46f66a9775d135f36f40697e"
+    },
+    "rfdetr_large_engine": {
+      "path": "models/detector_rfdetr_large/rfdetr-large.engine",
+      "bytes": 126148036,
+      "sha256": "ed8e3b6f242675123590344ed818ae40613a77bcb3615bb38004affbaa1cef5e"
+    },
+    "osnet_ain_msmt17_pth": {
+      "path": "models/reid/osnet_ain_x1_0_msmt17.pth",
+      "bytes": 17293009,
+      "sha256": "8a07e8da38946f7cee37f4561617bf8b6d2fe8f3a4027852893ea092e46d919f"
+    },
+    "osnet_ain_sngsr_best_pth": {
+      "path": "models/reid/osnet_ain_sngsr_best.pth",
+      "bytes": 8935983,
+      "sha256": "2987d828ffef43ce01837eab3e2c548bce9b142c874e1538d156e60ffe2e0825"
+    },
+    "wasb_hrnet_best_pt": {
+      "path": "models/wasb/wasb_hrnet_best.pt",
+      "bytes": 6105911,
+      "sha256": "26674c7315957f216935fff0b956b60a5426ee9c19d62246dbf4a6ff2193e5be"
+    },
+    "jersey_ocr_pth": {
+      "path": "models/reid/jersey_ocr.pth",
+      "bytes": 206611259,
+      "sha256": "4bf31eec4555f9d68f773b5ff9bb073d0bf69f9bc6e695b8b9ff25cbf2428137"
+    },
+    "sam2_1_s_pt": {
+      "path": "models/sam2.1_s.pt",
+      "bytes": 92319866,
+      "sha256": "60f9e43f1307be192eef341437e02c40f32cd61cf36a97a203a0998a2952873a"
+    },
+    "action_spotter_12cls_pth": {
+      "path": "models/action_spotter/soccernet_bas_12cls.pth",
+      "bytes": 22169907,
+      "sha256": "bae64f1eff29db9ddc7b1b35e17d9c2675b98c67954edbf16101f09c3ff9e1f9"
+    },
+    "SV_kp": {
+      "path": "kaggle_staging/eval_bundle_v2/SV_kp.pth",
+      "bytes": 264964645,
+      "sha256": "7ea78fa76aaf94976a8eca428d6e3c59697a93430cba1a4603e20284b61f5113"
+    },
+    "SV_lines": {
+      "path": "kaggle_staging/eval_bundle_v2/SV_lines.pth",
+      "bytes": 264857893,
+      "sha256": "d72f4ed71734a2e3df9fa084f666e9b8adaef21bf69bac8952d6d3f970ff7455"
+    }
+  },
+  "local_val_filelist_sha256": {
+    "n_files": 2996,
+    "sha256_sorted_filenames": "100c3957633cd220f7851563be1ece81d6c017e771b8ad6c75234d8e0ca13863"
+  },
+  "local_yolo_detect_train_filelist": {
+    "n_files": 8677,
+    "sha256_sorted_filenames": "a81064407463d808d0c5e986870cbd59e9f9c8ed150a2a0325f0efb588fb9367"
+  },
+  "local_yolo_detect_val_filelist": {
+    "n_files": 2996,
+    "sha256_sorted_filenames": "100c3957633cd220f7851563be1ece81d6c017e771b8ad6c75234d8e0ca13863"
+  },
+  "osnet_training_config": {
+    "script": "scripts/train_osnet_sngsr.py",
+    "script_sha256": "c4c3039e7e7ebd79da0f04fbde5d98e9de925afac9c8319c6f9ed38de9984d57",
+    "seed": 42,
+    "init_weights": "osnet_ain_x1_0_msmt17.pth",
+    "dataset": "SoccerNet/SN-GSR-2025 train.zip (57 seqs, 1,331 IDs, 26,584 crops)",
+    "crop_size_hw": [
+      256,
+      128
+    ],
+    "min_h": 56,
+    "min_w": 18,
+    "max_iou": 0.55,
+    "crops_per_id_range": [
+      4,
+      24
+    ],
+    "augmentations": [
+      "RandomHorizontalFlip(0.5)",
+      "ColorJitter",
+      "RandomErasing(p=0.35)"
+    ],
+    "sampler": "PKSampler(P=16, K=4)",
+    "optimizer": "AdamW(lr=3.5e-4, weight_decay=5e-4)",
+    "scheduler": "CosineAnnealingLR(T_max=12, eta_min=1e-5)",
+    "epochs": 12,
+    "precision": "FP16 AMP",
+    "loss": "CrossEntropy(label_smoothing=0.1) + batch_hard_triplet(margin=0.3)",
+    "checkpoint_selection": "best same_team_mAP on SN-GSR-2025 valid.zip (DISCLOSED model-selection exposure; zero training overlap)"
+  },
+  "sngsr_train_disjoint_14_seqs": [
+    "SNGS-022",
+    "SNGS-026",
+    "SNGS-027",
+    "SNGS-028",
+    "SNGS-029",
+    "SNGS-035",
+    "SNGS-036",
+    "SNGS-038",
+    "SNGS-055",
+    "SNGS-058",
+    "SNGS-079",
+    "SNGS-082",
+    "SNGS-086",
+    "SNGS-093"
+  ]
+}

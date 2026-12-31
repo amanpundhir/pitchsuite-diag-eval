@@ -1,9 +1,9 @@
 \begin{table*}[t]
-\centering\small\renewcommand{\arraystretch}{0.82}
+\centering\small\renewcommand{\arraystretch}{0.76}
 \resizebox{0.88\textwidth}{!}{%
 \begin{tabular}{llrrrrrrr}
 \toprule
-System / Variant & Paired Run (Held-out $N{=}14$) & Img HOTA & IDF1 & Pitch@5\,m & GS-HOTA@5\,m & GS-DetA & GS-AssA & Unique IDs \\
+System / Variant & Paired Run (Train-Disjoint $N{=}14$) & Img HOTA & IDF1 & Pitch@5\,m & GS-HOTA@5\,m & GS-DetA & GS-AssA & Unique IDs \\
 \midrule
 A0: \texttt{OSNet-AIN} only (EMA=0.25) & Run~1 (Kaggle v3, $N{=}14$) & 0.4921 & 0.5449 & \textbf{0.3892} & \textbf{0.3623} & \textbf{0.4403} & \textbf{0.3120} & 60.43 \\
 A1: \texttt{OSNet-AIN} + EMA=0.22 & Run~1 (Kaggle v3, $N{=}14$) & \textbf{0.4955} & 0.5492 & 0.3838 & 0.3573 & 0.4332 & 0.3078 & 59.29 \\
@@ -19,6 +19,6 @@ Base (\texttt{timm} fallback, no glue) & Run~3 (Kaggle v5, $N{=}14$) & 0.5148 & 
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Paired same-run ablations on the 14 held-out \texttt{SN-GSR} sequences (zero \texttt{RF-DETR} training overlap; \texttt{YOLO26m} saw \texttt{valid.zip} for checkpoint selection only).} Within each run block, \textbf{post-hoc gluing} (\textbf{A1$\to$B-SigLIP}, \textbf{C0$\to$B-OSNet}) leaves detections untouched and preserves \textbf{GS-DetA identically ($\Delta{=}0.0000$)}; by contrast, changing online EMA (\textbf{A0$\to$A1}: $0.25\!\to\!0.22$) alters association and lowers GS-DetA ($-0.0071$, $p{=}0.0353$) alongside Pitch@5\,m ($0.3892\!\to\!0.3838$). Cached-\texttt{SigLIP} gluing (\textbf{B-SigLIP}) cuts IDs ($59.29\!\to\!49.93$) and nudges IDF1 ($+1.01$\,pts) yet slightly dips GS-AssA ($-0.54$\,pts). In \textbf{Run~2 (Colab L4, \texttt{fastpath\_v2})}, \texttt{OSNet-AIN} gluing (\textbf{C0$\to$B-OSNet}) lifts IDF1 $+10.56$\,pts, Img HOTA $+4.91$\,pts, GS-AssA $+3.39$\,pts, GS-HOTA@5\,m $+2.10$\,pts, and cuts unique IDs $2.22\times$ (Pitch@5\,m not logged for C0). The A1 vs.\ C0 offset reflects distinct harnesses/online association configs (\texttt{eval\_paper1\_gold.py} static bundle on 2$\times$T4 vs.\ \texttt{fastpath\_v2} on L4), not a GPU-only swap. *Published test-split strict-OCR references are \textbf{not directly comparable} to role+team validation scores.}
+\caption{\textbf{Paired same-run ablations on the 14 training-disjoint \texttt{SN-GSR} sequences (zero training overlap; \texttt{YOLO26m} and \texttt{OSNet-AIN} checkpoint-selection exposure on \texttt{valid.zip} disclosed).} Within each run block, \textbf{post-hoc gluing} (\textbf{A1$\to$B-SigLIP}, \textbf{C0$\to$B-OSNet}) leaves detections untouched and preserves \textbf{GS-DetA identically ($\Delta{=}0.0000$)}; by contrast, changing online EMA (\textbf{A0$\to$A1}: $0.25\!\to\!0.22$) alters association and lowers GS-DetA ($-0.0071$, $p{=}0.0353$) alongside Pitch@5\,m ($0.3892\!\to\!0.3838$). Cached-\texttt{SigLIP} gluing (\textbf{B-SigLIP}) cuts IDs ($59.29\!\to\!49.93$) and nudges IDF1 ($+1.02$\,pts; displayed diff.\ $+1.01$) yet slightly dips GS-AssA ($-0.54$\,pts). In \textbf{Run~2 (Colab L4, \texttt{fastpath\_v2})}, \texttt{OSNet-AIN} gluing (\textbf{C0$\to$B-OSNet}) lifts IDF1 $+10.56$\,pts, Img HOTA $+4.91$\,pts, GS-AssA $+3.39$\,pts, GS-HOTA@5\,m $+2.11$\,pts (displayed diff.\ $+2.10$), and cuts unique IDs $2.22\times$ (Pitch@5\,m not logged for C0). The A1 vs.\ C0 offset reflects distinct harnesses/online association configs (\texttt{eval\_paper1\_gold.py} static bundle on 2$\times$T4 vs.\ \texttt{fastpath\_v2} on L4), not a GPU-only swap. *Published test-split strict-OCR references are \textbf{not directly comparable} to role+team validation scores.}
 \label{tab:sngsr_comparison}
 \end{table*}

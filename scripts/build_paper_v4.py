@@ -418,7 +418,7 @@ Model / Policy ($N={int(n_val):,}$ val images) & Class (GT $n$) & Prec [95\% CI]
 \bottomrule
 \end{{tabular}}%
 }}
-\caption{{\textbf{{Full validation detector and ball-fusion benchmark ($N={int(n_val):,}$, IoU@0.50, 1{{,}}000-resample bootstrap 95\% CIs).}} Local validation has 3 raw classes (0 GK GT; \texttt{{RF-DETR}}'s 1.4$\times$ GK arbitration rule is therefore untested here). \textbf{{WBF + RF gate $\ge 0.50$}} achieves the top \emph{{WBF}} Ball F1 (statistically indistinguishable from \texttt{{YOLO26}} solo's 0.7101, paired $p=0.226$). Note: \texttt{{WBF + YOLO26 solo ball}} (Ball Rec 0.6187 vs.\ raw \texttt{{YOLO26}} 0.7096) applies \texttt{{\_valid\_ball\_mask}} ($120$\,px, aspect $[0.4,2.5]$), dropping the 95/737 GT balls $>120$\,px that raw \texttt{{YOLO26}} retains.{leak_note} Raw Kaggle training image hashes are not archived locally.}}
+\caption{{\textbf{{Full validation detector and ball-fusion benchmark ($N={int(n_val):,}$, IoU@0.50, 1{{,}}000-resample bootstrap 95\% CIs).}} Local validation has 3 raw classes (0 GK GT; \texttt{{YOLO26}}'s 1.4$\times$ GK authority rule is therefore untested here). \textbf{{WBF + RF gate $\ge 0.50$}} achieves the top \emph{{WBF}} Ball F1 (statistically indistinguishable from \texttt{{YOLO26}} solo's 0.7101, paired $p=0.226$). Note: \texttt{{WBF + YOLO26 solo ball}} (Ball Rec 0.6187 vs.\ raw \texttt{{YOLO26}} 0.7096) applies \texttt{{\_valid\_ball\_mask}} ($120$\,px, aspect $[0.4,2.5]$), dropping the 95/737 GT balls $>120$\,px that raw \texttt{{YOLO26}} retains.{leak_note} Raw Kaggle training image hashes are not archived locally.}}
 \label{{tab:det_gt}}
 \end{{table*}}
 """

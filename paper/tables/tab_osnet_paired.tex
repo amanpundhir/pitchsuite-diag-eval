@@ -1,9 +1,9 @@
 \begin{table*}[t]
-\centering\small\renewcommand{\arraystretch}{0.82}
-\resizebox{0.88\textwidth}{!}{%
+\centering\small\renewcommand{\arraystretch}{0.76}
+\resizebox{0.83\textwidth}{!}{%
 \begin{tabular}{llrrrrrr}
 \toprule
-Paired Comparison ($N{=}14$ Held-Out) & Metric & Mean $\Delta$ & 95\% Boot.\ CI & Median $\Delta$ & W/L/T & Wilcoxon $p$ & $p_{\mathrm{Holm}}$ \\
+Paired Comparison ($N{=}14$ Train-Disjoint) & Metric & Mean $\Delta$ & 95\% Boot.\ CI & Median $\Delta$ & W/L/T & Wilcoxon $p$ & $p_{\mathrm{Holm}}$ \\
 \midrule
 C0$\to$B-OSNet (Run~2) & Img HOTA & +0.0491 & [+0.0343, +0.0659] & +0.0451 & 14/0/0 & 0.0001 & \textbf{0.0013} \\
 C0$\to$B-OSNet (Run~2) & IDF1 & +0.1056 & [+0.0773, +0.1350] & +0.1018 & 14/0/0 & 0.0001 & \textbf{0.0013} \\
@@ -21,6 +21,6 @@ A1$\to$B-SigLIP (Run~1) & Unique IDs & -9.36 & [-11.21, -7.71] & -8.50 & 0/14/0 
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Per-sequence paired tests on the 14 held-out \texttt{SN-GSR} sequences ($B{=}10{,}000$ bootstrap, two-sided Wilcoxon, Holm--Bonferroni $m{=}11$ non-invariant tests).} Continuous metrics use exact Wilcoxon ($2/2^{14}{=}0.000122$ for 14/0/0). $^\dagger$Integer IDs have ties, so \texttt{scipy} uses tie-corrected normal approx.\ ($p{\approx}0.0010$; exact sign test: $1.2\!\times\!10^{-4}$). Bold $p_{\mathrm{Holm}}{<}0.05$: \textbf{all five \texttt{OSNet-AIN} (\textbf{C0$\to$B-OSNet}) gains remain significant} after Holm correction ($p_{\mathrm{Holm}}{\le}0.0242$), whereas the marginal \textbf{A0$\to$A1} GS-DetA dip ($0.1411$) and \textbf{A1$\to$B-SigLIP} IDF1 nudge ($0.0830$) do not.}
+\caption{\textbf{Per-sequence paired tests on the 14 training-disjoint \texttt{SN-GSR} sequences (checkpoint-selection exposure for \texttt{YOLO26m} and \texttt{OSNet-AIN} disclosed).} Bootstrap ($B{=}10{,}000$) is used solely for 95\% percentile CIs; all $p$-values come from null-based two-sided Wilcoxon signed-rank tests with Holm--Bonferroni correction ($m{=}11$ non-invariant tests). Continuous metrics use exact Wilcoxon ($2/2^{14}{=}0.000122$ for 14/0/0). $^\dagger$Integer IDs have ties, so \texttt{scipy} uses tie-corrected normal approx.\ ($p{\approx}0.0010$; exact sign test: $1.2\!\times\!10^{-4}$). Bold $p_{\mathrm{Holm}}{<}0.05$: \textbf{all five \texttt{OSNet-AIN} (\textbf{C0$\to$B-OSNet}) gains remain significant} after Holm correction ($p_{\mathrm{Holm}}{\le}0.0242$), whereas the marginal \textbf{A0$\to$A1} GS-DetA dip ($0.1411$) and \textbf{A1$\to$B-SigLIP} IDF1 nudge ($0.0830$) do not.}
 \label{tab:osnet_paired}
 \end{table*}

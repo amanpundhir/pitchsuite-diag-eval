@@ -148,7 +148,14 @@
       -0.168
     ],
     "p_two_sided_bound": 0.0004997501249375312,
-    "n_images_changed": 124
+    "n_images_changed": 124,
+    "n_nonzero_acc_diff": 82,
+    "n_neg": 82,
+    "n_pos": 0,
+    "null_centered_boot_p_B10000": 9.999000099990002e-05,
+    "paired_sign_flip_perm_p_B10000": 9.999000099990002e-05,
+    "wilcoxon_signed_rank_p": 6.003154009685113e-16,
+    "wilcoxon_stat": 0.0
   },
   "risk_coverage_raw_kp": [
     {

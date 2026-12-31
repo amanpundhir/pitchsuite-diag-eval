@@ -110,7 +110,7 @@ def make_fig7_calib_rc() -> None:
     # (c) Breakdown of the gate-rejected frames (n = rej["n"])
     ax = axes[2]
     nice = {
-        "invalid_matrix": "|det(H)| < 1e-12",
+        "invalid_matrix": "norm. |det(H)| < 1e-12",
         "horizon_proj": "Horizon proj.",
         "horizon_w_ratio": "Horizon w ratio",
         "grid_out_of_bounds": "Grid OOB",
@@ -169,14 +169,14 @@ def make_fig8_osnet_paired() -> None:
     y = np.arange(len(seqs))
     h = 0.27
     ax = axes[0]
-    ax.barh(y + h, d_idf, height=h, color=BLUE, label="ΔIDF1 (14/14 wins, p=1.2e-4)")
-    ax.barh(y, d_assa, height=h, color=GREEN, alpha=0.88, label="ΔGS-AssA (12/14 wins, p=4.0e-3)")
-    ax.barh(y - h, d_gs, height=h, color=ORANGE, alpha=0.92, label="ΔGS-HOTA@5m (12/14 wins, p=3.1e-3)")
+    ax.barh(y + h, d_idf, height=h, color=BLUE, label="ΔIDF1 (14/14, unadj. p=1.2e-4)")
+    ax.barh(y, d_assa, height=h, color=GREEN, alpha=0.88, label="ΔGS-AssA (12/14, unadj. p=4.0e-3)")
+    ax.barh(y - h, d_gs, height=h, color=ORANGE, alpha=0.92, label="ΔGS-HOTA@5m (12/14, unadj. p=3.1e-3)")
     ax.axvline(0.0, color=DARK, linewidth=0.9)
     ax.set_yticks(y)
     ax.set_yticklabels(seqs, fontsize=7.5)
     ax.set_xlabel("Paired Change, B-OSNet minus C0 (percentage points)")
-    ax.set_title("(a) Per-Sequence Paired Gains (N = 14 Held-Out)", loc="left", pad=7)
+    ax.set_title("(a) Per-Sequence Paired Gains (N = 14 Train-Disjoint)", loc="left", pad=7)
     ax.grid(True, axis="x", linestyle="--", linewidth=0.45, alpha=0.4)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -200,8 +200,8 @@ def make_fig8_osnet_paired() -> None:
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.20), ncol=3, fontsize=6.6, frameon=True, facecolor="white", edgecolor="#DDDDDD")
 
     fig.suptitle(
-        "Held-Out OSNet-AIN Global Tracklet Gluing (Run 2, Zero RF-DETR Leakage; GS-DetA Δ = 0.0000 on 14/14 Clips)",
-        fontsize=9.3, fontweight="bold", y=0.96, color=DARK,
+        "Training-Disjoint OSNet-AIN Gluing (Run 2; Ckpt-Sel. Exposure Disclosed; GS-DetA Δ = 0.0000 on 14/14)",
+        fontsize=8.9, fontweight="bold", y=0.96, color=DARK,
     )
     for ext in ("pdf", "png"):
         kw = {"dpi": 240} if ext == "png" else {}
